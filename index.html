@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MakeCode Adventures!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===================== CSS VARIABLES & THEMES ===================== */
+:root {
+  --pink: #FF6B9D; --orange: #FF9F43; --yellow: #FECA57;
+  --teal: #48DBFB; --blue: #5F7ADB; --purple: #A66DD4;
+  --green: #26de81; --red: #fc5c65;
+  --radius: 18px; --radius-sm: 12px;
+  --shadow: 0 6px 28px rgba(0,0,0,0.10);
+  --shadow-sm: 0 3px 12px rgba(0,0,0,0.08);
+  --transition: 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+/* THEME: Candy (default) */
+[data-theme="candy"] {
+  --bg: #F0F2FF; --bg2: #E8ECFF; --card: #FFFFFF; --card2: #F5F7FF;
+  --text: #2C3A47; --text2: #636e72; --accent: #5F7ADB;
+  --accent2: #A66DD4; --accent3: #FF6B9D; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --btn-grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --pattern: none;
+}
+
+/* THEME: Ocean */
+[data-theme="ocean"] {
+  --bg: #E8F4FD; --bg2: #D4EDFC; --card: #FFFFFF; --card2: #EFF8FF;
+  --text: #1B3A4B; --text2: #4A7C94; --accent: #0077B6;
+  --accent2: #00B4D8; --accent3: #90E0EF; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+  --btn-grad: linear-gradient(135deg, #0077B6 0%, #00B4D8 100%);
+  --pattern: none;
+}
+
+/* THEME: Forest */
+[data-theme="forest"] {
+  --bg: #E8F5E9; --bg2: #C8E6C9; --card: #FFFFFF; --card2: #F1F8E9;
+  --text: #1B5E20; --text2: #4CAF50; --accent: #2E7D32;
+  --accent2: #66BB6A; --accent3: #A5D6A7; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+  --btn-grad: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+  --pattern: none;
+}
+
+/* THEME: Space */
+[data-theme="space"] {
+  --bg: #0B0E2D; --bg2: #151A3E; --card: #1C2250; --card2: #242B5E;
+  --text: #E8E8FF; --text2: #9FA3D4; --accent: #7C5CFC;
+  --accent2: #FF6BCB; --accent3: #48DBFB; --nav-bg: #12163A;
+  --hero-grad: linear-gradient(135deg, #7C5CFC 0%, #FF6BCB 100%);
+  --btn-grad: linear-gradient(135deg, #7C5CFC 0%, #FF6BCB 100%);
+  --pattern: none;
+}
+
+/* THEME: Islamic Geometric */
+[data-theme="islamic-geo"] {
+  --bg: #FFF8F0; --bg2: #FFF0E0; --card: #FFFFFF; --card2: #FFFAF5;
+  --text: #3D2B1F; --text2: #8B6F4E; --accent: #C8963E;
+  --accent2: #1A7A6D; --accent3: #B8860B; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #C8963E 0%, #1A7A6D 100%);
+  --btn-grad: linear-gradient(135deg, #C8963E 0%, #1A7A6D 100%);
+  --pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8963e' fill-opacity='0.06'%3E%3Cpath d='M30 0l30 30-30 30L0 30z'/%3E%3Cpath d='M30 10l20 20-20 20-20-20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* THEME: Islamic Arabesque */
+[data-theme="islamic-arab"] {
+  --bg: #F5F0EB; --bg2: #EDE4D8; --card: #FFFFFF; --card2: #FAF7F3;
+  --text: #2C1810; --text2: #7A5C44; --accent: #8B4513;
+  --accent2: #006D5B; --accent3: #DAA520; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #006D5B 0%, #DAA520 100%);
+  --btn-grad: linear-gradient(135deg, #006D5B 0%, #DAA520 100%);
+  --pattern: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23006D5B' fill-opacity='0.05'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* THEME: Islamic Mosaic */
+[data-theme="islamic-mosaic"] {
+  --bg: #F0F5F5; --bg2: #E0EBEB; --card: #FFFFFF; --card2: #F5FAFA;
+  --text: #1A3333; --text2: #4D7A7A; --accent: #0E7C7B;
+  --accent2: #D4AF37; --accent3: #8B0000; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #0E7C7B 0%, #D4AF37 100%);
+  --btn-grad: linear-gradient(135deg, #0E7C7B 0%, #D4AF37 100%);
+  --pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230E7C7B' fill-opacity='0.05'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* THEME: Sunset */
+[data-theme="sunset"] {
+  --bg: #FFF5F5; --bg2: #FFE8E0; --card: #FFFFFF; --card2: #FFF0EC;
+  --text: #3D1F1F; --text2: #8B5E5E; --accent: #E74C3C;
+  --accent2: #F39C12; --accent3: #FF6348; --nav-bg: #FFFFFF;
+  --hero-grad: linear-gradient(135deg, #E74C3C 0%, #F39C12 100%);
+  --btn-grad: linear-gradient(135deg, #E74C3C 0%, #F39C12 100%);
+  --pattern: none;
+}
+
+/* THEME: Dark */
+[data-theme="dark"] {
+  --bg: #1A1A2E; --bg2: #16213E; --card: #222745; --card2: #2A2F55;
+  --text: #E8E8F0; --text2: #9B9BB8; --accent: #E94560;
+  --accent2: #48DBFB; --accent3: #FECA57; --nav-bg: #16213E;
+  --hero-grad: linear-gradient(135deg, #E94560 0%, #0F3460 100%);
+  --btn-grad: linear-gradient(135deg, #E94560 0%, #533483 100%);
+  --pattern: none;
+}
+
+/* ===================== GLOBAL STYLES ===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0;
+  background-image: var(--pattern); pointer-events: none;
+}
+
+[lang="ar"] { font-family: 'Noto Kufi Arabic', 'Nunito', sans-serif; }
+[lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3 { font-family: 'Noto Kufi Arabic', 'Fredoka One', sans-serif; }
+
+h1,h2,h3 { font-family: 'Fredoka One', sans-serif; }
+
+a { color: var(--accent); text-decoration: none; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  background: var(--nav-bg); padding: 12px 0;
+  box-shadow: var(--shadow-sm); position: sticky; top: 0; z-index: 100;
+  transition: background var(--transition);
+}
+.navbar .container {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.nav-logo {
+  font-family: 'Fredoka One', sans-serif; font-size: 1.4rem;
+  background: var(--hero-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; cursor: pointer;
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-link {
+  padding: 8px 16px; border-radius: 30px; font-weight: 700; font-size: 0.85rem;
+  border: none; cursor: pointer; background: var(--card2); color: var(--text);
+  transition: all var(--transition);
+}
+.nav-link:hover, .nav-link.active {
+  background: var(--btn-grad); color: white;
+  transform: translateY(-2px); box-shadow: var(--shadow-sm);
+}
+.nav-controls { display: flex; gap: 8px; align-items: center; }
+.nav-controls select {
+  padding: 6px 12px; border-radius: 10px; border: 2px solid var(--bg2);
+  background: var(--card); color: var(--text); font-family: inherit;
+  font-weight: 600; font-size: 0.85rem; cursor: pointer;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  background: var(--hero-grad); border-radius: var(--radius);
+  padding: 50px 40px; margin: 24px 0; color: white;
+  position: relative; overflow: hidden; text-align: center;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='40' fill='white' fill-opacity='0.05'/%3E%3C/svg%3E");
+  animation: bgScroll 30s linear infinite;
+}
+@keyframes bgScroll { to { background-position: 1000px 500px; } }
+.hero h1 { font-size: 2.6rem; margin-bottom: 12px; position: relative; z-index: 1; }
+.hero p { font-size: 1.15rem; opacity: 0.92; max-width: 600px; margin: 0 auto 24px; position: relative; z-index: 1; }
+.hero-btn {
+  display: inline-block; padding: 14px 36px; border-radius: 50px;
+  background: white; color: var(--accent); font-weight: 800; font-size: 1.1rem;
+  cursor: pointer; border: none; font-family: inherit;
+  transition: all var(--transition); position: relative; z-index: 1;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.hero-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+/* Mascot */
+.mascot {
+  width: 100px; height: 100px; margin: 0 auto 20px; position: relative; z-index: 1;
+  animation: mascotBounce 2s ease-in-out infinite;
+}
+@keyframes mascotBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.mascot-body {
+  width: 80px; height: 80px; background: white; border-radius: 24px;
+  margin: 0 auto; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.mascot-eye {
+  width: 14px; height: 18px; background: var(--accent); border-radius: 50%;
+  position: absolute; top: 22px; animation: blink 3s infinite;
+}
+.mascot-eye.l { left: 18px; } .mascot-eye.r { right: 18px; }
+@keyframes blink { 0%,96%,100%{transform:scaleY(1)} 98%{transform:scaleY(0.1)} }
+.mascot-mouth {
+  width: 20px; height: 10px; border-bottom: 4px solid var(--accent);
+  border-radius: 0 0 50% 50%; position: absolute; bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+}
+.mascot-antenna {
+  width: 4px; height: 20px; background: var(--accent2);
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  border-radius: 4px;
+}
+.mascot-antenna::after {
+  content: ''; width: 12px; height: 12px; background: var(--accent3);
+  border-radius: 50%; position: absolute; top: -8px; left: -4px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow { from{opacity:0.6;transform:scale(0.8)} to{opacity:1;transform:scale(1.1)} }
+
+/* ===================== PROGRESS BAR ===================== */
+.progress-section {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  margin-bottom: 24px; box-shadow: var(--shadow-sm);
+}
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.progress-header h3 { font-size: 1.1rem; }
+.progress-header span { font-weight: 800; color: var(--accent); }
+.progress-bar {
+  height: 16px; background: var(--bg2); border-radius: 20px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--btn-grad); border-radius: 20px;
+  transition: width 0.8s cubic-bezier(.4,0,.2,1); position: relative;
+}
+.progress-fill::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+
+/* ===================== BADGES ROW ===================== */
+.badges-row {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
+}
+.badge-item {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--card); box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; position: relative;
+  transition: all var(--transition);
+}
+.badge-item.locked { opacity: 0.35; filter: grayscale(1); }
+.badge-item:not(.locked):hover { transform: scale(1.15) rotate(5deg); }
+.badge-item .badge-name {
+  position: absolute; bottom: -20px; font-size: 0.65rem; font-weight: 700;
+  white-space: nowrap; color: var(--text2);
+}
+
+/* ===================== CARDS GRID ===================== */
+.cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px; margin-bottom: 30px;
+}
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 28px;
+  box-shadow: var(--shadow-sm); transition: all var(--transition);
+  cursor: pointer; position: relative; overflow: hidden;
+  border: 2px solid transparent;
+}
+.card:hover {
+  transform: translateY(-4px); box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.card-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin-bottom: 16px;
+}
+.card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.card p { color: var(--text2); font-size: 0.9rem; line-height: 1.5; }
+.card-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 700; margin-top: 12px;
+}
+
+/* ===================== SECTION VIEWS ===================== */
+.section { display: none; animation: fadeIn 0.4s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+.section-header {
+  margin: 30px 0 20px; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.section-header h2 { font-size: 1.6rem; }
+
+/* ===================== LESSON VIEW ===================== */
+.lesson-path {
+  display: flex; flex-direction: column; gap: 0; align-items: center; margin: 20px 0;
+}
+.lesson-node {
+  display: flex; align-items: center; gap: 16px; width: 100%; max-width: 500px;
+  padding: 20px; background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: all var(--transition); position: relative;
+  border: 2px solid transparent;
+}
+.lesson-node:hover { transform: translateX(6px); border-color: var(--accent); }
+.lesson-node.completed { border-color: var(--green); }
+.lesson-node.locked { opacity: 0.5; cursor: not-allowed; }
+.lesson-num {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--btn-grad); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.2rem; flex-shrink: 0;
+}
+.lesson-node.completed .lesson-num { background: var(--green); }
+.lesson-connector {
+  width: 4px; height: 30px; background: var(--bg2); margin: 0 auto;
+}
+.lesson-connector.completed { background: var(--green); }
+
+.lesson-detail {
+  background: var(--card); border-radius: var(--radius); padding: 32px;
+  margin: 20px 0; box-shadow: var(--shadow);
+}
+.lesson-detail h2 { margin-bottom: 20px; }
+.lesson-content { line-height: 1.8; font-size: 1rem; }
+.lesson-content p { margin-bottom: 16px; }
+
+/* Code tabs */
+.code-tabs {
+  display: flex; gap: 4px; margin: 16px 0 0;
+}
+.code-tab {
+  padding: 8px 20px; border-radius: 12px 12px 0 0;
+  font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  background: var(--bg2); color: var(--text2); border: none;
+  font-family: inherit; transition: all var(--transition);
+}
+.code-tab.active { background: var(--accent); color: white; }
+.code-block {
+  background: #1e1e2e; color: #cdd6f4; padding: 20px; border-radius: 0 12px 12px 12px;
+  font-family: 'Courier New', monospace; font-size: 0.9rem; line-height: 1.7;
+  overflow-x: auto; position: relative;
+}
+.code-block .kw { color: #cba6f7; } /* keyword */
+.code-block .fn { color: #89b4fa; } /* function */
+.code-block .str { color: #a6e3a1; } /* string */
+.code-block .num { color: #fab387; } /* number */
+.code-block .cm { color: #6c7086; } /* comment */
+.copy-btn {
+  position: absolute; top: 10px; right: 10px;
+  padding: 4px 12px; border-radius: 8px; font-size: 0.75rem;
+  background: rgba(255,255,255,0.1); color: #cdd6f4;
+  border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+  font-family: inherit; font-weight: 600;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* LED Grid */
+.led-grid {
+  display: inline-grid; grid-template-columns: repeat(5,1fr);
+  gap: 4px; padding: 16px; background: #333; border-radius: 12px; margin: 16px 0;
+}
+.led-dot {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: #555; transition: background 0.3s;
+}
+.led-dot.on { background: #ff3838; box-shadow: 0 0 8px #ff3838; }
+
+/* ===================== QUIZ ===================== */
+.quiz-box {
+  background: var(--card2); border-radius: var(--radius); padding: 24px; margin: 20px 0;
+}
+.quiz-box h3 { margin-bottom: 16px; }
+.quiz-option {
+  display: block; width: 100%; padding: 14px 20px; margin-bottom: 10px;
+  background: var(--card); border: 2px solid var(--bg2); border-radius: var(--radius-sm);
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  font-family: inherit; text-align: start; transition: all var(--transition);
+  color: var(--text);
+}
+.quiz-option:hover { border-color: var(--accent); transform: translateX(4px); }
+.quiz-option.correct { border-color: var(--green); background: #e8faf0; color: #1a6b3a; }
+.quiz-option.wrong { border-color: var(--red); background: #fde8e8; color: #8b1a1a; }
+.quiz-feedback {
+  padding: 16px; border-radius: var(--radius-sm); margin-top: 12px;
+  font-weight: 700; display: none;
+}
+.quiz-feedback.show { display: block; }
+
+/* ===================== BLOCK ENCYCLOPEDIA ===================== */
+.filter-bar {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.filter-btn {
+  padding: 8px 18px; border-radius: 30px; font-weight: 700;
+  font-size: 0.82rem; border: 2px solid var(--bg2); cursor: pointer;
+  background: var(--card); color: var(--text); font-family: inherit;
+  transition: all var(--transition);
+}
+.filter-btn.active, .filter-btn:hover {
+  color: white; border-color: transparent; transform: translateY(-2px);
+}
+.filter-btn[data-cat="basic"].active,.filter-btn[data-cat="basic"]:hover { background: var(--blue); }
+.filter-btn[data-cat="input"].active,.filter-btn[data-cat="input"]:hover { background: var(--pink); }
+.filter-btn[data-cat="music"].active,.filter-btn[data-cat="music"]:hover { background: var(--orange); }
+.filter-btn[data-cat="led"].active,.filter-btn[data-cat="led"]:hover { background: var(--teal); }
+.filter-btn[data-cat="loops"].active,.filter-btn[data-cat="loops"]:hover { background: var(--green); }
+.filter-btn[data-cat="logic"].active,.filter-btn[data-cat="logic"]:hover { background: var(--purple); }
+.filter-btn[data-cat="variables"].active,.filter-btn[data-cat="variables"]:hover { background: var(--orange); }
+.filter-btn[data-cat="math"].active,.filter-btn[data-cat="math"]:hover { background: var(--teal); }
+.filter-btn[data-cat="all"].active,.filter-btn[data-cat="all"]:hover { background: var(--accent); }
+
+.search-input {
+  width: 100%; padding: 14px 20px; border-radius: var(--radius-sm);
+  border: 2px solid var(--bg2); background: var(--card); color: var(--text);
+  font-family: inherit; font-size: 1rem; font-weight: 600; margin-bottom: 20px;
+  transition: border-color var(--transition);
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.block-card {
+  background: var(--card); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  transition: all var(--transition); border: 2px solid transparent;
+}
+.block-card:hover { border-color: var(--accent); }
+.block-card-header {
+  display: flex; align-items: center; gap: 14px; padding: 18px 20px;
+  cursor: pointer;
+}
+.block-color {
+  width: 8px; height: 40px; border-radius: 4px; flex-shrink: 0;
+}
+.block-card-header h4 { flex: 1; font-size: 1rem; }
+.block-card-header .block-oneliner { color: var(--text2); font-size: 0.85rem; }
+.block-card-body {
+  display: none; padding: 0 20px 20px;
+}
+.block-card.open .block-card-body { display: block; }
+.block-card-header .chevron {
+  transition: transform var(--transition); font-size: 1.2rem; color: var(--text2);
+}
+.block-card.open .chevron { transform: rotate(180deg); }
+
+/* ===================== EXTENSION EXPLORER ===================== */
+.ext-card {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow-sm); transition: all var(--transition);
+  border: 2px solid transparent;
+}
+.ext-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.ext-icon { font-size: 2.4rem; margin-bottom: 12px; }
+.ext-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.ext-card p { color: var(--text2); font-size: 0.88rem; line-height: 1.5; }
+.ext-tags { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.ext-tag {
+  padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700;
+}
+.ext-tag.hw { background: #dff9fb; color: #0097e6; }
+.ext-tag.sw { background: #f0e6ff; color: #7c5cfc; }
+.ext-tag.easy { background: #e8faf0; color: #26de81; }
+.ext-tag.med { background: #fff8e1; color: #f39c12; }
+.ext-tag.hard { background: #fde8e8; color: #e74c3c; }
+
+.try-btn {
+  display: inline-block; margin-top: 14px; padding: 10px 22px;
+  border-radius: 30px; background: var(--btn-grad); color: white;
+  font-weight: 700; font-size: 0.88rem; border: none; cursor: pointer;
+  font-family: inherit; transition: all var(--transition);
+}
+.try-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+/* ===================== CHALLENGE LAB ===================== */
+.challenge-card {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow-sm); border-left: 6px solid var(--accent);
+  margin-bottom: 16px; transition: all var(--transition);
+}
+.challenge-card:hover { transform: translateX(4px); }
+.challenge-type {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 700; margin-bottom: 10px;
+}
+.challenge-type.fix { background: #fde8e8; color: #e74c3c; }
+.challenge-type.predict { background: #dff9fb; color: #0097e6; }
+.challenge-type.build { background: #e8faf0; color: #26de81; }
+
+/* ===================== BADGE WALL ===================== */
+.badge-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px; margin: 20px 0;
+}
+.badge-big {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  text-align: center; box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+.badge-big:hover { transform: translateY(-4px); }
+.badge-big .badge-icon { font-size: 2.8rem; margin-bottom: 10px; }
+.badge-big.locked .badge-icon { filter: grayscale(1); opacity: 0.3; }
+.badge-big h4 { font-size: 0.9rem; margin-bottom: 4px; }
+.badge-big p { font-size: 0.75rem; color: var(--text2); }
+
+/* ===================== SETTINGS PANEL ===================== */
+.settings-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; margin: 20px 0;
+}
+.setting-group {
+  background: var(--card); border-radius: var(--radius); padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+.setting-group h3 { font-size: 1rem; margin-bottom: 14px; }
+.theme-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+}
+.theme-swatch {
+  padding: 14px; border-radius: var(--radius-sm); text-align: center;
+  font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  border: 3px solid transparent; transition: all var(--transition);
+}
+.theme-swatch:hover { transform: scale(1.04); }
+.theme-swatch.active { border-color: var(--text); box-shadow: var(--shadow-sm); }
+
+/* ===================== CONFETTI ===================== */
+.confetti-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; width: 10px; height: 10px; top: -10px;
+  animation: confettiFall 3s linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 700px) {
+  .hero { padding: 32px 20px; }
+  .hero h1 { font-size: 1.8rem; }
+  .nav-links { order: 3; width: 100%; justify-content: center; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .badge-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+}
+
+/* ===================== ISLAMIC DECORATIVE ELEMENTS ===================== */
+.islamic-border {
+  border-image: repeating-linear-gradient(
+    45deg, var(--accent) 0, var(--accent) 2px,
+    transparent 2px, transparent 10px,
+    var(--accent2) 10px, var(--accent2) 12px,
+    transparent 12px, transparent 20px
+  ) 10;
+}
+[data-theme^="islamic"] .hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white' fill-opacity='0.06'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z'/%3E%3Cpath d='M60 20L100 60L60 100L20 60Z'/%3E%3Cpath d='M60 40L80 60L60 80L40 60Z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+[data-theme^="islamic"] .card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3), var(--accent2), var(--accent));
+}
+</style>
+</head>
+<body data-theme="candy">
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar">
+<div class="container">
+  <div class="nav-logo" onclick="navigate('home')">🤖 MakeCode Adventures</div>
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home" onclick="navigate('home')">🏠 <span data-i18n="nav.home">Home</span></button>
+    <button class="nav-link" data-page="lessons" onclick="navigate('lessons')">📚 <span data-i18n="nav.lessons">Lessons</span></button>
+    <button class="nav-link" data-page="blocks" onclick="navigate('blocks')">🧩 <span data-i18n="nav.blocks">Blocks</span></button>
+    <button class="nav-link" data-page="extensions" onclick="navigate('extensions')">🔌 <span data-i18n="nav.extensions">Extensions</span></button>
+    <button class="nav-link" data-page="challenges" onclick="navigate('challenges')">🏆 <span data-i18n="nav.challenges">Challenges</span></button>
+    <button class="nav-link" data-page="badges" onclick="navigate('badges')">⭐ <span data-i18n="nav.badges">Badges</span></button>
+    <button class="nav-link" data-page="settings" onclick="navigate('settings')">⚙️ <span data-i18n="nav.settings">Settings</span></button>
+  </div>
+  <div class="nav-controls">
+    <select id="langSelect" onchange="setLang(this.value)">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+</div>
+</nav>
+
+<!-- ==================== CONTENT ==================== -->
+<div class="container" id="appContent">
+
+<!-- HOME -->
+<div class="section active" id="page-home">
+  <div class="hero">
+    <div class="mascot">
+      <div class="mascot-body">
+        <div class="mascot-antenna"></div>
+        <div class="mascot-eye l"></div>
+        <div class="mascot-eye r"></div>
+        <div class="mascot-mouth"></div>
+      </div>
+    </div>
+    <h1 data-i18n="home.title">Learn to Code with MakeCode!</h1>
+    <p data-i18n="home.subtitle">Your fun coding adventure starts here. Learn blocks, JavaScript & Python step by step!</p>
+    <button class="hero-btn" onclick="navigate('lessons')" data-i18n="home.start">Start Learning 🚀</button>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-header">
+      <h3 data-i18n="home.progress">Your Progress</h3>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="badges-row" id="homeBadges"></div>
+
+  <h2 style="margin-bottom:16px" data-i18n="home.explore">Explore</h2>
+  <div class="cards-grid">
+    <div class="card" onclick="navigate('lessons')">
+      <div class="card-icon" style="background:#EEF0FF">📚</div>
+      <h3 data-i18n="home.card.lessons.title">7 Guided Lessons</h3>
+      <p data-i18n="home.card.lessons.desc">Step-by-step coding journey from zero to hero. Learn concepts, quiz yourself, then build in MakeCode!</p>
+    </div>
+    <div class="card" onclick="navigate('blocks')">
+      <div class="card-icon" style="background:#FFF0F5">🧩</div>
+      <h3 data-i18n="home.card.blocks.title">Block Encyclopedia</h3>
+      <p data-i18n="home.card.blocks.desc">Every MakeCode block explained with demos in Blocks, JavaScript & Python side by side.</p>
+    </div>
+    <div class="card" onclick="navigate('extensions')">
+      <div class="card-icon" style="background:#F0FFF4">🔌</div>
+      <h3 data-i18n="home.card.ext.title">Extension Explorer</h3>
+      <p data-i18n="home.card.ext.desc">Discover powerful add-ons: Neopixels, servos, radio, Bluetooth and more!</p>
+    </div>
+    <div class="card" onclick="navigate('challenges')">
+      <div class="card-icon" style="background:#FFFCF0">🏆</div>
+      <h3 data-i18n="home.card.challenges.title">Challenge Lab</h3>
+      <p data-i18n="home.card.challenges.desc">Fix bugs, predict outputs, and build programs to test your skills!</p>
+    </div>
+  </div>
+</div>
+
+<!-- LESSONS -->
+<div class="section" id="page-lessons">
+  <div class="section-header">
+    <h2 data-i18n="lessons.title">Learning Path</h2>
+  </div>
+  <div class="lesson-path" id="lessonPath"></div>
+  <div id="lessonDetail" style="display:none"></div>
+</div>
+
+<!-- BLOCKS ENCYCLOPEDIA -->
+<div class="section" id="page-blocks">
+  <div class="section-header">
+    <h2 data-i18n="blocks.title">Block Encyclopedia</h2>
+  </div>
+  <input type="text" class="search-input" id="blockSearch" data-i18n-placeholder="blocks.search" placeholder="Search blocks..." oninput="filterBlocks()">
+  <div class="filter-bar" id="blockFilters"></div>
+  <div id="blockList"></div>
+</div>
+
+<!-- EXTENSIONS -->
+<div class="section" id="page-extensions">
+  <div class="section-header">
+    <h2 data-i18n="extensions.title">Extension Explorer</h2>
+  </div>
+  <div class="filter-bar" id="extFilters"></div>
+  <div class="cards-grid" id="extGrid"></div>
+</div>
+
+<!-- CHALLENGES -->
+<div class="section" id="page-challenges">
+  <div class="section-header">
+    <h2 data-i18n="challenges.title">Challenge Lab</h2>
+  </div>
+  <div id="challengeList"></div>
+</div>
+
+<!-- BADGES -->
+<div class="section" id="page-badges">
+  <div class="section-header">
+    <h2 data-i18n="badges.title">Badge Wall</h2>
+  </div>
+  <div class="badge-grid" id="badgeGrid"></div>
+</div>
+
+<!-- SETTINGS -->
+<div class="section" id="page-settings">
+  <div class="section-header">
+    <h2 data-i18n="settings.title">Settings</h2>
+  </div>
+  <div class="settings-grid">
+    <div class="setting-group">
+      <h3 data-i18n="settings.theme">Theme</h3>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+    <div class="setting-group">
+      <h3 data-i18n="settings.lang">Language</h3>
+      <div class="theme-grid">
+        <div class="theme-swatch" style="background:#EEF" onclick="setLang('en')">🇬🇧 English</div>
+        <div class="theme-swatch" style="background:#EFE" onclick="setLang('fr')">🇫🇷 Français</div>
+        <div class="theme-swatch" style="background:#FEF" onclick="setLang('ar')">🇸🇦 العربية</div>
+      </div>
+    </div>
+    <div class="setting-group">
+      <h3 data-i18n="settings.reset">Reset Progress</h3>
+      <p style="color:var(--text2);font-size:0.9rem;margin-bottom:14px" data-i18n="settings.resetDesc">Start fresh and reset all your progress and badges.</p>
+      <button class="try-btn" style="background:var(--red)" onclick="resetProgress()" data-i18n="settings.resetBtn">Reset Everything</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- container -->
+
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+// ===================== STATE =====================
+const state = {
+  lang: 'en',
+  theme: 'candy',
+  completedLessons: [],
+  earnedBadges: [],
+  currentLesson: null,
+  quizAnswered: {}
+};
+
+// ===================== i18n =====================
+const i18n = {
+  en: {
+    'nav.home': 'Home', 'nav.lessons': 'Lessons', 'nav.blocks': 'Blocks',
+    'nav.extensions': 'Extensions', 'nav.challenges': 'Challenges',
+    'nav.badges': 'Badges', 'nav.settings': 'Settings',
+    'home.title': 'Learn to Code with MakeCode!',
+    'home.subtitle': 'Your fun coding adventure starts here. Learn blocks, JavaScript & Python step by step!',
+    'home.start': 'Start Learning 🚀',
+    'home.progress': 'Your Progress',
+    'home.explore': 'Explore',
+    'home.card.lessons.title': '7 Guided Lessons',
+    'home.card.lessons.desc': 'Step-by-step coding journey from zero to hero.',
+    'home.card.blocks.title': 'Block Encyclopedia',
+    'home.card.blocks.desc': 'Every MakeCode block explained with demos in Blocks, JS & Python.',
+    'home.card.ext.title': 'Extension Explorer',
+    'home.card.ext.desc': 'Discover powerful add-ons: Neopixels, servos, radio and more!',
+    'home.card.challenges.title': 'Challenge Lab',
+    'home.card.challenges.desc': 'Fix bugs, predict outputs, and build programs!',
+    'lessons.title': 'Learning Path',
+    'blocks.title': 'Block Encyclopedia',
+    'blocks.search': 'Search blocks...',
+    'extensions.title': 'Extension Explorer',
+    'challenges.title': 'Challenge Lab',
+    'badges.title': 'Badge Wall',
+    'settings.title': 'Settings',
+    'settings.theme': 'Theme',
+    'settings.lang': 'Language',
+    'settings.reset': 'Reset Progress',
+    'settings.resetDesc': 'Start fresh and reset all your progress and badges.',
+    'settings.resetBtn': 'Reset Everything',
+    'lesson.learn': 'Learn',
+    'lesson.quiz': 'Quiz',
+    'lesson.mission': 'Mission',
+    'lesson.tryit': 'Go Try It in MakeCode!',
+    'lesson.didit': "I Did It! ✓",
+    'lesson.next': 'Next Lesson →',
+    'lesson.back': '← Back to Lessons',
+    'quiz.correct': '🎉 Correct! Great job!',
+    'quiz.wrong': 'Not quite. Try again!',
+    'all': 'All',
+    'blocks.tab.blocks': '🧩 Blocks',
+    'blocks.tab.js': '{ } JavaScript',
+    'blocks.tab.py': '🐍 Python',
+    'ext.hardware': 'Hardware',
+    'ext.software': 'Software',
+    'ext.tryit': 'Try in MakeCode →',
+    'challenge.fix': 'Fix the Bug',
+    'challenge.predict': 'Predict Output',
+    'challenge.build': 'Build This',
+    'challenge.check': 'Check Answer',
+    'challenge.hint': 'Show Hint'
+  },
+  fr: {
+    'nav.home': 'Accueil', 'nav.lessons': 'Leçons', 'nav.blocks': 'Blocs',
+    'nav.extensions': 'Extensions', 'nav.challenges': 'Défis',
+    'nav.badges': 'Badges', 'nav.settings': 'Paramètres',
+    'home.title': 'Apprends à coder avec MakeCode !',
+    'home.subtitle': 'Ton aventure de codage commence ici. Apprends les blocs, JavaScript et Python pas à pas !',
+    'home.start': 'Commencer 🚀',
+    'home.progress': 'Ta Progression',
+    'home.explore': 'Explorer',
+    'home.card.lessons.title': '7 Leçons Guidées',
+    'home.card.lessons.desc': 'Un parcours pas à pas de zéro à héros.',
+    'home.card.blocks.title': 'Encyclopédie des Blocs',
+    'home.card.blocks.desc': 'Chaque bloc MakeCode expliqué avec des démos en Blocs, JS & Python.',
+    'home.card.ext.title': 'Explorateur d\'Extensions',
+    'home.card.ext.desc': 'Des extensions puissantes : Neopixels, servos, radio et plus !',
+    'home.card.challenges.title': 'Labo des Défis',
+    'home.card.challenges.desc': 'Corrige des bugs, prédis les résultats, et construis des programmes !',
+    'lessons.title': 'Parcours d\'Apprentissage',
+    'blocks.title': 'Encyclopédie des Blocs',
+    'blocks.search': 'Rechercher des blocs...',
+    'extensions.title': 'Explorateur d\'Extensions',
+    'challenges.title': 'Labo des Défis',
+    'badges.title': 'Mur des Badges',
+    'settings.title': 'Paramètres',
+    'settings.theme': 'Thème',
+    'settings.lang': 'Langue',
+    'settings.reset': 'Réinitialiser',
+    'settings.resetDesc': 'Recommence à zéro et réinitialise ta progression.',
+    'settings.resetBtn': 'Tout Réinitialiser',
+    'lesson.learn': 'Apprendre',
+    'lesson.quiz': 'Quiz',
+    'lesson.mission': 'Mission',
+    'lesson.tryit': 'Essaie dans MakeCode !',
+    'lesson.didit': "C'est fait ! ✓",
+    'lesson.next': 'Leçon Suivante →',
+    'lesson.back': '← Retour aux Leçons',
+    'quiz.correct': '🎉 Correct ! Bravo !',
+    'quiz.wrong': 'Pas tout à fait. Réessaie !',
+    'all': 'Tous',
+    'blocks.tab.blocks': '🧩 Blocs',
+    'blocks.tab.js': '{ } JavaScript',
+    'blocks.tab.py': '🐍 Python',
+    'ext.hardware': 'Matériel',
+    'ext.software': 'Logiciel',
+    'ext.tryit': 'Essayer dans MakeCode →',
+    'challenge.fix': 'Corrige le Bug',
+    'challenge.predict': 'Prédis le Résultat',
+    'challenge.build': 'Construis Ça',
+    'challenge.check': 'Vérifier',
+    'challenge.hint': 'Indice'
+  },
+  ar: {
+    'nav.home': 'الرئيسية', 'nav.lessons': 'الدروس', 'nav.blocks': 'الكتل',
+    'nav.extensions': 'الإضافات', 'nav.challenges': 'التحديات',
+    'nav.badges': 'الشارات', 'nav.settings': 'الإعدادات',
+    'home.title': 'تعلّم البرمجة مع MakeCode!',
+    'home.subtitle': 'مغامرتك البرمجية تبدأ هنا. تعلّم الكتل وجافا سكريبت وبايثون خطوة بخطوة!',
+    'home.start': 'ابدأ التعلّم 🚀',
+    'home.progress': 'تقدمك',
+    'home.explore': 'استكشف',
+    'home.card.lessons.title': '7 دروس موجّهة',
+    'home.card.lessons.desc': 'رحلة برمجة خطوة بخطوة من الصفر إلى الاحتراف.',
+    'home.card.blocks.title': 'موسوعة الكتل',
+    'home.card.blocks.desc': 'كل كتلة MakeCode موضّحة مع عروض بالكتل وجافا سكريبت وبايثون.',
+    'home.card.ext.title': 'مستكشف الإضافات',
+    'home.card.ext.desc': 'اكتشف إضافات قوية: أضواء وموتورات وراديو والمزيد!',
+    'home.card.challenges.title': 'مختبر التحديات',
+    'home.card.challenges.desc': 'أصلح الأخطاء وتوقع النتائج وابنِ برامج!',
+    'lessons.title': 'مسار التعلّم',
+    'blocks.title': 'موسوعة الكتل',
+    'blocks.search': 'ابحث عن كتل...',
+    'extensions.title': 'مستكشف الإضافات',
+    'challenges.title': 'مختبر التحديات',
+    'badges.title': 'جدار الشارات',
+    'settings.title': 'الإعدادات',
+    'settings.theme': 'المظهر',
+    'settings.lang': 'اللغة',
+    'settings.reset': 'إعادة تعيين',
+    'settings.resetDesc': 'ابدأ من جديد وأعد تعيين كل تقدمك وشاراتك.',
+    'settings.resetBtn': 'إعادة تعيين الكل',
+    'lesson.learn': 'تعلّم',
+    'lesson.quiz': 'اختبار',
+    'lesson.mission': 'مهمة',
+    'lesson.tryit': 'جرّبها في MakeCode!',
+    'lesson.didit': 'أنجزتها! ✓',
+    'lesson.next': 'الدرس التالي ←',
+    'lesson.back': '→ العودة للدروس',
+    'quiz.correct': '🎉 صحيح! أحسنت!',
+    'quiz.wrong': 'ليس تماماً. حاول مجدداً!',
+    'all': 'الكل',
+    'blocks.tab.blocks': '🧩 كتل',
+    'blocks.tab.js': '{ } جافا سكريبت',
+    'blocks.tab.py': '🐍 بايثون',
+    'ext.hardware': 'عتاد',
+    'ext.software': 'برمجي',
+    'ext.tryit': 'جرّب في MakeCode ←',
+    'challenge.fix': 'أصلح الخطأ',
+    'challenge.predict': 'توقّع النتيجة',
+    'challenge.build': 'ابنِ هذا',
+    'challenge.check': 'تحقّق',
+    'challenge.hint': 'تلميح'
+  }
+};
+
+function t(key) { return (i18n[state.lang] && i18n[state.lang][key]) || i18n.en[key] || key; }
+
+function applyI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langSelect').value = lang;
+  applyI18n();
+  renderAll();
+}
+
+// ===================== THEMES =====================
+const themes = [
+  { id: 'candy', name: '🍬 Candy', nameAr: '🍬 حلوى', nameFr: '🍬 Bonbon', bg: '#EEF0FF', text: '#2C3A47' },
+  { id: 'ocean', name: '🌊 Ocean', nameAr: '🌊 محيط', nameFr: '🌊 Océan', bg: '#E8F4FD', text: '#1B3A4B' },
+  { id: 'forest', name: '🌲 Forest', nameAr: '🌲 غابة', nameFr: '🌲 Forêt', bg: '#E8F5E9', text: '#1B5E20' },
+  { id: 'space', name: '🚀 Space', nameAr: '🚀 فضاء', nameFr: '🚀 Espace', bg: '#0B0E2D', text: '#E8E8FF' },
+  { id: 'islamic-geo', name: '✦ Islamic Geometric', nameAr: '✦ هندسي إسلامي', nameFr: '✦ Géométrique Islamique', bg: '#FFF8F0', text: '#3D2B1F' },
+  { id: 'islamic-arab', name: '🌙 Islamic Arabesque', nameAr: '🌙 أرابيسك إسلامي', nameFr: '🌙 Arabesque Islamique', bg: '#F5F0EB', text: '#2C1810' },
+  { id: 'islamic-mosaic', name: '🕌 Islamic Mosaic', nameAr: '🕌 فسيفساء إسلامي', nameFr: '🕌 Mosaïque Islamique', bg: '#F0F5F5', text: '#1A3333' },
+  { id: 'sunset', name: '🌅 Sunset', nameAr: '🌅 غروب', nameFr: '🌅 Coucher de Soleil', bg: '#FFF5F5', text: '#3D1F1F' },
+  { id: 'dark', name: '🌙 Dark', nameAr: '🌙 داكن', nameFr: '🌙 Sombre', bg: '#1A1A2E', text: '#E8E8F0' }
+];
+
+function setTheme(id) {
+  state.theme = id;
+  document.body.dataset.theme = id;
+  renderThemeGrid();
+}
+
+function renderThemeGrid() {
+  const grid = document.getElementById('themeGrid');
+  grid.innerHTML = themes.map(th => {
+    const name = state.lang === 'ar' ? th.nameAr : state.lang === 'fr' ? th.nameFr : th.name;
+    return `<div class="theme-swatch ${state.theme === th.id ? 'active' : ''}"
+      style="background:${th.bg};color:${th.text}" onclick="setTheme('${th.id}')">${name}</div>`;
+  }).join('');
+}
+
+// ===================== LESSONS DATA =====================
+const lessons = [
+  {
+    id: 1, icon: '👋',
+    title: { en: 'What is MakeCode?', fr: 'Qu\'est-ce que MakeCode ?', ar: 'ما هو MakeCode؟' },
+    desc: { en: 'Discover MakeCode and what you can create with it.', fr: 'Découvre MakeCode et ce que tu peux créer.', ar: 'اكتشف MakeCode وما يمكنك إنشاؤه.' },
+    content: {
+      en: `<p><strong>MakeCode</strong> is a free coding platform made by Microsoft. It lets you write code using colorful blocks (like puzzle pieces), JavaScript, or Python!</p>
+<p>You can use MakeCode with a <strong>micro:bit</strong> — a tiny computer the size of a credit card. It has LEDs, buttons, sensors and more.</p>
+<p>The best part? You can switch between Blocks, JavaScript and Python at any time — they all do the same thing, just in different languages!</p>`,
+      fr: `<p><strong>MakeCode</strong> est une plateforme de codage gratuite créée par Microsoft. Elle te permet d'écrire du code avec des blocs colorés, du JavaScript ou du Python !</p>
+<p>Tu peux utiliser MakeCode avec un <strong>micro:bit</strong> — un petit ordinateur de la taille d'une carte bancaire. Il a des LEDs, des boutons, des capteurs et plus encore.</p>
+<p>Le mieux ? Tu peux basculer entre Blocs, JavaScript et Python à tout moment — ils font tous la même chose !</p>`,
+      ar: `<p><strong>MakeCode</strong> هو منصة برمجة مجانية من مايكروسوفت. يتيح لك كتابة الكود باستخدام كتل ملونة أو جافا سكريبت أو بايثون!</p>
+<p>يمكنك استخدام MakeCode مع <strong>micro:bit</strong> — حاسوب صغير بحجم بطاقة الائتمان. يحتوي على أضواء LED وأزرار ومستشعرات والمزيد.</p>
+<p>الأفضل؟ يمكنك التبديل بين الكتل وجافا سكريبت وبايثون في أي وقت — كلها تفعل نفس الشيء!</p>`
+    },
+    codeBlocks: { js: '<span class="cm">// Your first MakeCode program!</span>\n<span class="fn">basic</span>.<span class="fn">showString</span>(<span class="str">"Hello!"</span>)', py: '<span class="cm"># Your first MakeCode program!</span>\n<span class="fn">basic</span>.<span class="fn">show_string</span>(<span class="str">"Hello!"</span>)' },
+    led: [0,1,1,1,0, 1,0,0,0,1, 1,0,0,0,1, 1,0,0,0,1, 0,1,1,1,0],
+    quiz: {
+      q: { en: 'What can you NOT do with MakeCode?', fr: 'Que ne peux-tu PAS faire avec MakeCode ?', ar: 'ما الذي لا يمكنك فعله مع MakeCode؟' },
+      options: {
+        en: ['Write code with blocks', 'Use JavaScript', 'Cook dinner', 'Use Python'],
+        fr: ['Écrire du code avec des blocs', 'Utiliser JavaScript', 'Faire la cuisine', 'Utiliser Python'],
+        ar: ['كتابة كود بالكتل', 'استخدام جافا سكريبت', 'طبخ العشاء', 'استخدام بايثون']
+      },
+      correct: 2
+    },
+    mission: { en: 'Open MakeCode, look around the editor. Find where to switch between Blocks, JavaScript and Python.', fr: 'Ouvre MakeCode, explore l\'éditeur. Trouve où basculer entre Blocs, JavaScript et Python.', ar: 'افتح MakeCode واستكشف المحرر. اعثر على مكان التبديل بين الكتل وجافا سكريبت وبايثون.' },
+    link: 'https://makecode.microbit.org/'
+  },
+  {
+    id: 2, icon: '▶️',
+    title: { en: 'Your First Program', fr: 'Ton Premier Programme', ar: 'برنامجك الأول' },
+    desc: { en: 'Learn "on start" and show things on screen.', fr: 'Apprends "au démarrage" et affiche des choses.', ar: 'تعلّم "عند البدء" واعرض أشياء على الشاشة.' },
+    content: {
+      en: `<p>Every MakeCode program starts with two special blocks: <strong>"on start"</strong> and <strong>"forever"</strong>.</p>
+<p><strong>"on start"</strong> runs your code once when the micro:bit turns on. Perfect for showing a welcome message!</p>
+<p><strong>"forever"</strong> runs your code again and again in a loop. Great for animations!</p>
+<p>Let's use <strong>show string</strong> to display text on the LED screen, and <strong>show icon</strong> to show a picture.</p>`,
+      fr: `<p>Chaque programme MakeCode commence avec deux blocs spéciaux : <strong>"au démarrage"</strong> et <strong>"toujours"</strong>.</p>
+<p><strong>"au démarrage"</strong> exécute ton code une fois quand le micro:bit s'allume.</p>
+<p><strong>"toujours"</strong> exécute ton code en boucle sans arrêt. Parfait pour les animations !</p>
+<p>Utilisons <strong>afficher texte</strong> pour afficher du texte et <strong>afficher icône</strong> pour montrer une image.</p>`,
+      ar: `<p>كل برنامج MakeCode يبدأ بكتلتين خاصتين: <strong>"عند البدء"</strong> و<strong>"للأبد"</strong>.</p>
+<p><strong>"عند البدء"</strong> يشغّل الكود مرة واحدة عند تشغيل micro:bit.</p>
+<p><strong>"للأبد"</strong> يشغّل الكود مراراً وتكراراً في حلقة. ممتاز للرسوم المتحركة!</p>
+<p>لنستخدم <strong>عرض نص</strong> لعرض نص و<strong>عرض أيقونة</strong> لعرض صورة.</p>`
+    },
+    codeBlocks: {
+      js: '<span class="fn">basic</span>.<span class="fn">showIcon</span>(<span class="fn">IconNames</span>.<span class="str">Heart</span>)\n<span class="fn">basic</span>.<span class="fn">showString</span>(<span class="str">"Hi!"</span>)',
+      py: '<span class="fn">basic</span>.<span class="fn">show_icon</span>(<span class="fn">IconNames</span>.<span class="str">HEART</span>)\n<span class="fn">basic</span>.<span class="fn">show_string</span>(<span class="str">"Hi!"</span>)'
+    },
+    led: [0,1,0,1,0, 1,1,1,1,1, 1,1,1,1,1, 0,1,1,1,0, 0,0,1,0,0],
+    quiz: {
+      q: { en: 'What does "forever" do?', fr: 'Que fait "toujours" ?', ar: 'ماذا تفعل كتلة "للأبد"؟' },
+      options: {
+        en: ['Runs code once', 'Runs code in a loop', 'Stops the program', 'Deletes code'],
+        fr: ['Exécute le code une fois', 'Exécute le code en boucle', 'Arrête le programme', 'Supprime le code'],
+        ar: ['يشغّل الكود مرة واحدة', 'يشغّل الكود في حلقة', 'يوقف البرنامج', 'يحذف الكود']
+      },
+      correct: 1
+    },
+    mission: { en: 'In MakeCode, use "on start" to show a heart icon, then show your name using "show string".', fr: 'Dans MakeCode, utilise "au démarrage" pour afficher un cœur, puis ton nom avec "afficher texte".', ar: 'في MakeCode، استخدم "عند البدء" لعرض أيقونة قلب، ثم اعرض اسمك باستخدام "عرض نص".' },
+    link: 'https://makecode.microbit.org/'
+  },
+  {
+    id: 3, icon: '👆',
+    title: { en: 'Inputs: Buttons & Shaking', fr: 'Entrées: Boutons et Secousses', ar: 'المدخلات: الأزرار والهز' },
+    desc: { en: 'Make your micro:bit respond to buttons and gestures.', fr: 'Fais réagir ton micro:bit aux boutons et gestes.', ar: 'اجعل micro:bit يستجيب للأزرار والإيماءات.' },
+    content: {
+      en: `<p><strong>Inputs</strong> let your micro:bit react to the real world! It can detect button presses, shaking, tilting, and more.</p>
+<p>The micro:bit has two buttons: <strong>A</strong> (left) and <strong>B</strong> (right). You can also press <strong>A+B</strong> together!</p>
+<p>Use <strong>"on button A pressed"</strong> to run code when someone presses button A. Use <strong>"on shake"</strong> to detect when the micro:bit is shaken — like a magic 8 ball!</p>`,
+      fr: `<p>Les <strong>entrées</strong> permettent à ton micro:bit de réagir au monde réel ! Il peut détecter les boutons, les secousses, l'inclinaison et plus.</p>
+<p>Le micro:bit a deux boutons : <strong>A</strong> (gauche) et <strong>B</strong> (droite). Tu peux aussi appuyer sur <strong>A+B</strong> ensemble !</p>
+<p>Utilise <strong>"lorsque bouton A pressé"</strong> pour exécuter du code. Utilise <strong>"lorsque secoué"</strong> pour détecter les secousses !</p>`,
+      ar: `<p><strong>المدخلات</strong> تجعل micro:bit يتفاعل مع العالم الحقيقي! يمكنه اكتشاف ضغط الأزرار والهز والإمالة والمزيد.</p>
+<p>يحتوي micro:bit على زرين: <strong>A</strong> (يسار) و<strong>B</strong> (يمين). يمكنك أيضاً ضغط <strong>A+B</strong> معاً!</p>
+<p>استخدم <strong>"عند ضغط الزر A"</strong> لتشغيل الكود. استخدم <strong>"عند الهز"</strong> لاكتشاف هز micro:bit!</p>`
+    },
+    codeBlocks: {
+      js: '<span class="fn">input</span>.<span class="fn">onButtonPressed</span>(<span class="fn">Button</span>.<span class="str">A</span>, <span class="kw">function</span>() {\n    <span class="fn">basic</span>.<span class="fn">showIcon</span>(<span class="fn">IconNames</span>.<span class="str">Happy</span>)\n})\n<span class="fn">input</span>.<span class="fn">onGesture</span>(<span class="fn">Gesture</span>.<span class="str">Shake</span>, <span class="kw">function</span>() {\n    <span class="fn">basic</span>.<span class="fn">showIcon</span>(<span class="fn">IconNames</span>.<span class="str">Surprised</span>)\n})',
+      py: '<span class="kw">def</span> <span class="fn">on_button_a</span>():\n    <span class="fn">basic</span>.<span class="fn">show_icon</span>(<span class="fn">IconNames</span>.<span class="str">HAPPY</span>)\n<span class="fn">input</span>.<span class="fn">on_button_pressed</span>(<span class="fn">Button</span>.<span class="str">A</span>, <span class="fn">on_button_a</span>)\n\n<span class="kw">def</span> <span class="fn">on_shake</span>():\n    <span class="fn">basic</span>.<span class="fn">show_icon</span>(<span class="fn">IconNames</span>.<span class="str">SURPRISED</span>)\n<span class="fn">input</span>.<span class="fn">on_gesture</span>(<span class="fn">Gesture</span>.<span class="str">SHAKE</span>, <span class="fn">on_shake</span>)'
+    },
+    led: [0,0,0,0,0, 0,1,0,1,0, 0,0,0,0,0, 1,0,0,0,1, 0,1,1,1,0],
+    quiz: {
+      q: { en: 'How do you detect shaking?', fr: 'Comment détecter une secousse ?', ar: 'كيف تكتشف الهز؟' },
+      options: {
+        en: ['"on button A pressed"', '"on shake"', '"show string"', '"forever"'],
+        fr: ['"lorsque bouton A pressé"', '"lorsque secoué"', '"afficher texte"', '"toujours"'],
+        ar: ['"عند ضغط الزر A"', '"عند الهز"', '"عرض نص"', '"للأبد"']
+      },
+      correct: 1
+    },
+    mission: { en: 'Build a program: Button A shows a happy face, Button B shows a sad face, and shaking shows a surprise face!', fr: 'Construis un programme: Bouton A = visage heureux, Bouton B = visage triste, secousse = visage surpris !', ar: 'ابنِ برنامجاً: الزر A يعرض وجه سعيد، الزر B يعرض وجه حزين، والهز يعرض وجه مفاجأة!' },
+    link: 'https://makecode.microbit.org/'
+  },
+  {
+    id: 4, icon: '🔁',
+    title: { en: 'Loops: Repeat Things', fr: 'Boucles: Répéter', ar: 'الحلقات: كرّر الأشياء' },
+    desc: { en: 'Use loops to repeat actions without copying code.', fr: 'Utilise les boucles pour répéter sans copier.', ar: 'استخدم الحلقات لتكرار الأفعال دون نسخ الكود.' },
+    content: {
+      en: `<p><strong>Loops</strong> let you repeat code without writing it over and over. Instead of writing "show LED" 10 times, you put it in a loop!</p>
+<p>The <strong>"repeat"</strong> block runs code a specific number of times. "Repeat 4 times: show icon" means it shows the icon 4 times.</p>
+<p>The <strong>"while"</strong> loop keeps going as long as a condition is true. The <strong>"for"</strong> loop counts through numbers — great for animations!</p>`,
+      fr: `<p>Les <strong>boucles</strong> te permettent de répéter du code sans le réécrire. Au lieu d'écrire "afficher LED" 10 fois, mets-le dans une boucle !</p>
+<p>Le bloc <strong>"répéter"</strong> exécute le code un nombre précis de fois.</p>
+<p>La boucle <strong>"tant que"</strong> continue tant qu'une condition est vraie. La boucle <strong>"pour"</strong> compte à travers des nombres !</p>`,
+      ar: `<p><strong>الحلقات</strong> تتيح لك تكرار الكود دون كتابته مراراً. بدلاً من كتابة "عرض LED" 10 مرات، ضعها في حلقة!</p>
+<p>كتلة <strong>"كرّر"</strong> تشغّل الكود عدداً محدداً من المرات.</p>
+<p>حلقة <strong>"طالما"</strong> تستمر طالما الشرط صحيح. حلقة <strong>"لـ"</strong> تعدّ عبر الأرقام!</p>`
+    },
+    codeBlocks: {
+      js: '<span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i < <span class="num">5</span>; i++) {\n    <span class="fn">basic</span>.<span class="fn">showNumber</span>(i)\n    <span class="fn">basic</span>.<span class="fn">pause</span>(<span class="num">500</span>)\n}',
+      py: '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):\n    <span class="fn">basic</span>.<span class="fn">show_number</span>(i)\n    <span class="fn">basic</span>.<span class="fn">pause</span>(<span class="num">500</span>)'
+    },
+    led: [1,0,0,0,0, 0,1,0,0,0, 0,0,1,0,0, 0,0,0,1,0, 0,0,0,0,1],
+    quiz: {
+      q: { en: 'What does "repeat 3 times" do?', fr: 'Que fait "répéter 3 fois" ?', ar: 'ماذا تفعل "كرّر 3 مرات"؟' },
+      options: {
+        en: ['Runs code 3 times', 'Waits 3 seconds', 'Skips 3 lines', 'Runs forever'],
+        fr: ['Exécute le code 3 fois', 'Attend 3 secondes', 'Saute 3 lignes', 'Exécute pour toujours'],
+        ar: ['يشغّل الكود 3 مرات', 'ينتظر 3 ثوانٍ', 'يتخطى 3 أسطر', 'يشتغل للأبد']
+      },
+      correct: 0
+    },
+    mission: { en: 'Use a "for" loop to count from 0 to 9 on the micro:bit display, with a short pause between each number.', fr: 'Utilise une boucle "pour" pour compter de 0 à 9 sur l\'écran, avec une pause entre chaque nombre.', ar: 'استخدم حلقة "لـ" للعد من 0 إلى 9 على شاشة micro:bit مع توقف قصير بين كل رقم.' },
+    link: 'https://makecode.microbit.org/'
+  },
+  {
+    id: 5, icon: '📦',
+    title: { en: 'Variables: Remember Things', fr: 'Variables: Se Souvenir', ar: 'المتغيرات: تذكّر الأشياء' },
+    desc: { en: 'Use variables to store and change values.', fr: 'Utilise des variables pour stocker des valeurs.', ar: 'استخدم المتغيرات لتخزين وتغيير القيم.' },
+    content: {
+      en: `<p>A <strong>variable</strong> is like a box with a name — you can put a number or text inside it, and change it later.</p>
+<p>Use <strong>"set score to 0"</strong> to create a variable called "score" and give it a starting value. Use <strong>"change score by 1"</strong> to add 1 to it.</p>
+<p>Variables are essential for keeping score in games, counting things, and remembering information!</p>`,
+      fr: `<p>Une <strong>variable</strong> est comme une boîte avec un nom — tu peux y mettre un nombre ou du texte, et le changer plus tard.</p>
+<p>Utilise <strong>"mettre score à 0"</strong> pour créer une variable et lui donner une valeur. Utilise <strong>"modifier score de 1"</strong> pour ajouter 1.</p>
+<p>Les variables sont essentielles pour les scores de jeux et compter des choses !</p>`,
+      ar: `<p><strong>المتغير</strong> مثل صندوق باسم — يمكنك وضع رقم أو نص بداخله وتغييره لاحقاً.</p>
+<p>استخدم <strong>"اضبط النتيجة على 0"</strong> لإنشاء متغير. استخدم <strong>"غيّر النتيجة بمقدار 1"</strong> لإضافة 1.</p>
+<p>المتغيرات ضرورية لتتبع النقاط في الألعاب وعدّ الأشياء!</p>`
+    },
+    codeBlocks: {
+      js: '<span class="kw">let</span> score = <span class="num">0</span>\n<span class="fn">input</span>.<span class="fn">onButtonPressed</span>(<span class="fn">Button</span>.<span class="str">A</span>, <span class="kw">function</span>() {\n    score += <span class="num">1</span>\n    <span class="fn">basic</span>.<span class="fn">showNumber</span>(score)\n})',
+      py: 'score = <span class="num">0</span>\n<span class="kw">def</span> <span class="fn">on_button_a</span>():\n    <span class="kw">global</span> score\n    score += <span class="num">1</span>\n    <span class="fn">basic</span>.<span class="fn">show_number</span>(score)\n<span class="fn">input</span>.<span class="fn">on_button_pressed</span>(<span class="fn">Button</span>.<span class="str">A</span>, <span class="fn">on_button_a</span>)'
+    },
+    led: [0,0,1,0,0, 0,0,1,0,0, 0,0,1,0,0, 0,0,0,0,0, 0,0,1,0,0],
+    quiz: {
+      q: { en: 'What is a variable?', fr: 'Qu\'est-ce qu\'une variable ?', ar: 'ما هو المتغير؟' },
+      options: {
+        en: ['A type of loop', 'A named box that stores a value', 'A button on micro:bit', 'A type of LED'],
+        fr: ['Un type de boucle', 'Une boîte nommée qui stocke une valeur', 'Un bouton du micro:bit', 'Un type de LED'],
+        ar: ['نوع من الحلقات', 'صندوق مسمّى يخزّن قيمة', 'زر على micro:bit', 'نوع من LED']
+      },
+      correct: 1
+    },
+    mission: { en: 'Create a click counter: set score to 0, then each time button A is pressed, add 1 and display the score!', fr: 'Crée un compteur de clics : mets score à 0, puis chaque pression sur A ajoute 1 et affiche le score !', ar: 'أنشئ عدّاد نقرات: اضبط النتيجة على 0، ثم كل ضغطة على A تضيف 1 وتعرض النتيجة!' },
+    link: 'https://makecode.microbit.org/'
+  },
+  {
+    id: 6, icon: '🧠',
+    title: { en: 'Logic: If/Else Decisions', fr: 'Logique: Décisions Si/Sinon', ar: 'المنطق: قرارات إذا/وإلا' },
+    desc: { en: 'Make your code make decisions with conditions.', fr: 'Fais prendre des décisions à ton code.', ar: 'اجعل الكود يتخذ قرارات بالشروط.' },
+    content: {
+      en: `<p><strong>Logic</strong> lets your code make decisions! The <strong>"if/else"</strong> block checks a condition and does different things depending on whether it's true or false.</p>
+<p>Example: "If temperature > 25, show sun icon. Else, show umbrella icon." The micro:bit checks the temperature and decides which icon to show!</p>
+<p>You can combine conditions with <strong>"and"</strong> and <strong>"or"</strong>. For example: "If button A pressed AND score > 10, you win!"</p>`,
+      fr: `<p>La <strong>logique</strong> permet à ton code de prendre des décisions ! Le bloc <strong>"si/sinon"</strong> vérifie une condition.</p>
+<p>Exemple : "Si température > 25, afficher soleil. Sinon, afficher parapluie." Le micro:bit vérifie et décide !</p>
+<p>Tu peux combiner des conditions avec <strong>"et"</strong> et <strong>"ou"</strong>.</p>`,
+      ar: `<p><strong>المنطق</strong> يجعل الكود يتخذ قرارات! كتلة <strong>"إذا/وإلا"</strong> تتحقق من شرط وتفعل أشياء مختلفة حسب ما إذا كان صحيحاً أو خاطئاً.</p>
+<p>مثال: "إذا كانت الحرارة > 25، اعرض أيقونة شمس. وإلا، اعرض أيقونة مظلة."</p>
+<p>يمكنك دمج الشروط مع <strong>"و"</strong> و<strong>"أو"</strong>.</p>`
+    },
+    codeBlocks: {
+      js: '<span class="kw">let</span> temp = <span class="fn">input</span>.<span class="fn">temperature</span>()\n<span class="kw">if</span> (temp > <span class="num">25</span>) {\n    <span class="fn">basic</span>.<span class="fn">showIcon</span>(<span class="fn">IconNames</span>.<span class="str">Target</span>)\n} <span class="kw">else</span> {\n    <span class="fn">basic</span>.<span class="fn">showIcon</span>(<span class="fn">IconNames</span>.<span class="str">Umbrella</span>)\n}',
+      py: 'temp = <span class="fn">input</span>.<span class="fn">temperature</span>()\n<span class="kw">if</span> temp > <span class="num">25</span>:\n    <span class="fn">basic</span>.<span class="fn">show_icon</span>(<span class="fn">IconNames</span>.<span class="str">TARGET</span>)\n<span class="kw">else</span>:\n    <span class="fn">basic</span>.<span class="fn">show_icon</span>(<span class="fn">IconNames</span>.<span class="str">UMBRELLA</span>)'
+    },
+    led: [0,0,1,0,0, 0,1,1,1,0, 1,1,1,1,1, 0,1,1,1,0, 0,0,1,0,0],
+    quiz: {
+      q: { en: 'What does "if/else" do?', fr: 'Que fait "si/sinon" ?', ar: 'ماذا تفعل "إذا/وإلا"؟' },
+      options: {
+        en: ['Repeats code', 'Makes a decision based on a condition', 'Creates a variable', 'Plays music'],
+        fr: ['Répète du code', 'Prend une décision selon une condition', 'Crée une variable', 'Joue de la musique'],
+        ar: ['يكرر الكود', 'يتخذ قراراً بناءً على شرط', 'ينشئ متغيراً', 'يشغّل موسيقى']
+      },
+      correct: 1
+    },
+    mission: { en: 'Build a temperature checker: if temp > 25°C show a sun icon, else show a snowflake. Display the number too!', fr: 'Construis un thermomètre : si temp > 25°C affiche soleil, sinon flocon. Affiche aussi le nombre !', ar: 'ابنِ مقياس حرارة: إذا الحرارة > 25 اعرض شمس، وإلا اعرض ندفة ثلج. اعرض الرقم أيضاً!' },
+    link: 'https://makecode.microbit.org/'
+  },
+  {
+    id: 7, icon: '🔌',
+    title: { en: 'Extensions & Beyond', fr: 'Extensions et Plus', ar: 'الإضافات وما بعدها' },
+    desc: { en: 'Unlock new superpowers with extensions.', fr: 'Débloque de nouveaux super-pouvoirs.', ar: 'افتح قدرات جديدة مع الإضافات.' },
+    content: {
+      en: `<p><strong>Extensions</strong> are add-ons that give MakeCode extra blocks for controlling special hardware like LED strips, motors, sensors and more!</p>
+<p>To add an extension: click the <strong>Extensions</strong> button in MakeCode, search for what you need, and click to install it. New blocks appear in your toolbox!</p>
+<p>Popular extensions include <strong>Neopixel</strong> (colorful LED strips), <strong>Servo</strong> (motors), and <strong>Radio</strong> (communicate between micro:bits).</p>`,
+      fr: `<p>Les <strong>extensions</strong> sont des ajouts qui donnent des blocs supplémentaires pour contrôler du matériel spécial !</p>
+<p>Pour ajouter une extension : clique sur <strong>Extensions</strong> dans MakeCode, cherche et clique pour installer. De nouveaux blocs apparaissent !</p>
+<p>Extensions populaires : <strong>Neopixel</strong> (bandes LED), <strong>Servo</strong> (moteurs), <strong>Radio</strong> (communication entre micro:bits).</p>`,
+      ar: `<p><strong>الإضافات</strong> هي وظائف إضافية تعطي MakeCode كتلاً جديدة للتحكم بأجهزة خاصة مثل شرائط LED والمحركات والمستشعرات!</p>
+<p>لإضافة إضافة: انقر على زر <strong>الإضافات</strong> في MakeCode، ابحث عما تحتاجه وانقر للتثبيت. تظهر كتل جديدة!</p>
+<p>إضافات شائعة: <strong>Neopixel</strong> (شرائط LED ملونة)، <strong>Servo</strong> (محركات)، <strong>Radio</strong> (التواصل بين أجهزة micro:bit).</p>`
+    },
+    codeBlocks: {
+      js: '<span class="kw">let</span> strip = <span class="fn">neopixel</span>.<span class="fn">create</span>(<span class="fn">DigitalPin</span>.<span class="str">P0</span>, <span class="num">10</span>, <span class="fn">NeoPixelMode</span>.<span class="str">RGB</span>)\nstrip.<span class="fn">showRainbow</span>(<span class="num">1</span>, <span class="num">360</span>)\nstrip.<span class="fn">show</span>()',
+      py: 'strip = <span class="fn">neopixel</span>.<span class="fn">create</span>(<span class="fn">DigitalPin</span>.<span class="str">P0</span>, <span class="num">10</span>, <span class="fn">NeoPixelMode</span>.<span class="str">RGB</span>)\nstrip.<span class="fn">show_rainbow</span>(<span class="num">1</span>, <span class="num">360</span>)\nstrip.<span class="fn">show</span>()'
+    },
+    led: [1,0,1,0,1, 0,1,0,1,0, 1,0,1,0,1, 0,1,0,1,0, 1,0,1,0,1],
+    quiz: {
+      q: { en: 'How do you add an extension in MakeCode?', fr: 'Comment ajouter une extension ?', ar: 'كيف تضيف إضافة في MakeCode؟' },
+      options: {
+        en: ['Click Extensions, search and install', 'Write it from scratch', 'Press button B', 'It happens automatically'],
+        fr: ['Cliquer Extensions, chercher et installer', 'L\'écrire soi-même', 'Appuyer sur bouton B', 'C\'est automatique'],
+        ar: ['انقر الإضافات، ابحث وثبّت', 'اكتبها من الصفر', 'اضغط الزر B', 'يحدث تلقائياً']
+      },
+      correct: 0
+    },
+    mission: { en: 'In MakeCode, click Extensions and search for "neopixel". Install it and explore the new blocks that appear!', fr: 'Dans MakeCode, clique Extensions, cherche "neopixel", installe et explore les nouveaux blocs !', ar: 'في MakeCode، انقر الإضافات وابحث عن "neopixel". ثبّتها واستكشف الكتل الجديدة!' },
+    link: 'https://makecode.microbit.org/'
+  }
+];
+
+// ===================== BLOCKS DATA =====================
+const blocks = [
+  { cat: 'basic', color: '#5F7ADB', name: { en:'show string', fr:'afficher texte', ar:'عرض نص' }, desc: { en:'Scrolls text across the LEDs', fr:'Fait défiler du texte sur les LEDs', ar:'يمرر النص عبر أضواء LED' }, js:'basic.showString("Hello")', py:'basic.show_string("Hello")', led:[1,1,1,0,0,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,1,1,1,0,0] },
+  { cat: 'basic', color: '#5F7ADB', name: { en:'show number', fr:'afficher nombre', ar:'عرض رقم' }, desc: { en:'Shows a number on the LEDs', fr:'Affiche un nombre sur les LEDs', ar:'يعرض رقماً على أضواء LED' }, js:'basic.showNumber(42)', py:'basic.show_number(42)', led:[0,0,1,0,0,0,1,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0] },
+  { cat: 'basic', color: '#5F7ADB', name: { en:'show icon', fr:'afficher icône', ar:'عرض أيقونة' }, desc: { en:'Shows a built-in icon on the LEDs', fr:'Affiche une icône sur les LEDs', ar:'يعرض أيقونة على أضواء LED' }, js:'basic.showIcon(IconNames.Heart)', py:'basic.show_icon(IconNames.HEART)', led:[0,1,0,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,0,0,1,0,0] },
+  { cat: 'basic', color: '#5F7ADB', name: { en:'show leds', fr:'afficher LEDs', ar:'عرض LEDs' }, desc: { en:'Draw a custom pattern on the 5x5 grid', fr:'Dessine un motif personnalisé', ar:'ارسم نمطاً مخصصاً على شبكة 5×5' }, js:'basic.showLeds(`...`)', py:'basic.show_leds("""...""")', led:[1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,1] },
+  { cat: 'basic', color: '#5F7ADB', name: { en:'clear screen', fr:'effacer écran', ar:'مسح الشاشة' }, desc: { en:'Turns off all LEDs', fr:'Éteint toutes les LEDs', ar:'يطفئ كل أضواء LED' }, js:'basic.clearScreen()', py:'basic.clear_screen()', led:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+  { cat: 'basic', color: '#5F7ADB', name: { en:'pause', fr:'pause', ar:'توقف' }, desc: { en:'Waits for a number of milliseconds', fr:'Attend un nombre de millisecondes', ar:'ينتظر عدداً من المللي ثانية' }, js:'basic.pause(1000)', py:'basic.pause(1000)', led:null },
+  { cat: 'basic', color: '#5F7ADB', name: { en:'forever', fr:'toujours', ar:'للأبد' }, desc: { en:'Runs code in an endless loop', fr:'Exécute le code en boucle infinie', ar:'يشغّل الكود في حلقة لا نهائية' }, js:'basic.forever(function() {\n  // code here\n})', py:'def on_forever():\n    pass\nbasic.forever(on_forever)', led:null },
+  { cat: 'input', color: '#FF6B9D', name: { en:'on button pressed', fr:'lorsque bouton pressé', ar:'عند ضغط الزر' }, desc: { en:'Runs code when a button is pressed', fr:'Exécute du code quand un bouton est pressé', ar:'يشغّل الكود عند ضغط زر' }, js:'input.onButtonPressed(Button.A, function() {\n  // code\n})', py:'def on_button_a():\n    pass\ninput.on_button_pressed(Button.A, on_button_a)', led:null },
+  { cat: 'input', color: '#FF6B9D', name: { en:'on shake', fr:'lorsque secoué', ar:'عند الهز' }, desc: { en:'Runs code when the micro:bit is shaken', fr:'Exécute du code quand le micro:bit est secoué', ar:'يشغّل الكود عند هز micro:bit' }, js:'input.onGesture(Gesture.Shake, function() {\n  // code\n})', py:'def on_shake():\n    pass\ninput.on_gesture(Gesture.SHAKE, on_shake)', led:null },
+  { cat: 'input', color: '#FF6B9D', name: { en:'temperature', fr:'température', ar:'الحرارة' }, desc: { en:'Returns the temperature in Celsius', fr:'Retourne la température en Celsius', ar:'يرجع الحرارة بالدرجة المئوية' }, js:'input.temperature()', py:'input.temperature()', led:null },
+  { cat: 'input', color: '#FF6B9D', name: { en:'light level', fr:'niveau de lumière', ar:'مستوى الضوء' }, desc: { en:'Returns how bright it is (0-255)', fr:'Retourne la luminosité (0-255)', ar:'يرجع مستوى السطوع (0-255)' }, js:'input.lightLevel()', py:'input.light_level()', led:null },
+  { cat: 'input', color: '#FF6B9D', name: { en:'compass heading', fr:'direction de la boussole', ar:'اتجاه البوصلة' }, desc: { en:'Returns compass direction in degrees', fr:'Retourne la direction en degrés', ar:'يرجع اتجاه البوصلة بالدرجات' }, js:'input.compassHeading()', py:'input.compass_heading()', led:null },
+  { cat: 'music', color: '#FF9F43', name: { en:'play tone', fr:'jouer note', ar:'تشغيل نغمة' }, desc: { en:'Plays a musical note', fr:'Joue une note musicale', ar:'يشغّل نغمة موسيقية' }, js:'music.playTone(262, music.beat(BeatFraction.Whole))', py:'music.play_tone(262, music.beat(BeatFraction.WHOLE))', led:null },
+  { cat: 'music', color: '#FF9F43', name: { en:'ring tone', fr:'sonner note', ar:'رنين نغمة' }, desc: { en:'Starts playing a tone continuously', fr:'Commence à jouer une note en continu', ar:'يبدأ تشغيل نغمة باستمرار' }, js:'music.ringTone(440)', py:'music.ring_tone(440)', led:null },
+  { cat: 'music', color: '#FF9F43', name: { en:'set volume', fr:'régler volume', ar:'ضبط مستوى الصوت' }, desc: { en:'Sets the speaker volume (0-255)', fr:'Règle le volume (0-255)', ar:'يضبط مستوى الصوت (0-255)' }, js:'music.setVolume(128)', py:'music.set_volume(128)', led:null },
+  { cat: 'led', color: '#48DBFB', name: { en:'plot', fr:'allumer pixel', ar:'رسم نقطة' }, desc: { en:'Turns on an LED at x,y position', fr:'Allume une LED à la position x,y', ar:'يشغّل LED في الموضع x,y' }, js:'led.plot(2, 2)', py:'led.plot(2, 2)', led:[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0] },
+  { cat: 'led', color: '#48DBFB', name: { en:'unplot', fr:'éteindre pixel', ar:'إطفاء نقطة' }, desc: { en:'Turns off an LED at x,y position', fr:'Éteint une LED à la position x,y', ar:'يطفئ LED في الموضع x,y' }, js:'led.unplot(2, 2)', py:'led.unplot(2, 2)', led:null },
+  { cat: 'led', color: '#48DBFB', name: { en:'toggle', fr:'basculer pixel', ar:'تبديل نقطة' }, desc: { en:'Toggles an LED on/off at x,y', fr:'Bascule une LED on/off', ar:'يبدّل LED تشغيل/إطفاء' }, js:'led.toggle(2, 2)', py:'led.toggle(2, 2)', led:null },
+  { cat: 'loops', color: '#26de81', name: { en:'repeat', fr:'répéter', ar:'كرّر' }, desc: { en:'Runs code a set number of times', fr:'Exécute le code un nombre défini de fois', ar:'يشغّل الكود عدداً محدداً من المرات' }, js:'for (let i = 0; i < 4; i++) {\n  // code\n}', py:'for i in range(4):\n    pass', led:null },
+  { cat: 'loops', color: '#26de81', name: { en:'while', fr:'tant que', ar:'طالما' }, desc: { en:'Keeps running while condition is true', fr:'Continue tant que la condition est vraie', ar:'يستمر طالما الشرط صحيح' }, js:'while (true) {\n  // code\n}', py:'while True:\n    pass', led:null },
+  { cat: 'loops', color: '#26de81', name: { en:'for', fr:'pour', ar:'لـ' }, desc: { en:'Counts through a range of numbers', fr:'Compte à travers une plage de nombres', ar:'يعدّ عبر نطاق من الأرقام' }, js:'for (let i = 0; i <= 4; i++) {\n  basic.showNumber(i)\n}', py:'for i in range(5):\n    basic.show_number(i)', led:null },
+  { cat: 'logic', color: '#A66DD4', name: { en:'if / else', fr:'si / sinon', ar:'إذا / وإلا' }, desc: { en:'Does different things based on a condition', fr:'Fait différentes choses selon une condition', ar:'يفعل أشياء مختلفة بناءً على شرط' }, js:'if (score > 10) {\n  basic.showIcon(IconNames.Yes)\n} else {\n  basic.showIcon(IconNames.No)\n}', py:'if score > 10:\n    basic.show_icon(IconNames.YES)\nelse:\n    basic.show_icon(IconNames.NO)', led:null },
+  { cat: 'logic', color: '#A66DD4', name: { en:'comparison (>, <, =)', fr:'comparaison (>, <, =)', ar:'مقارنة (>, <, =)' }, desc: { en:'Compares two values', fr:'Compare deux valeurs', ar:'يقارن بين قيمتين' }, js:'if (score > 10) { }', py:'if score > 10:\n    pass', led:null },
+  { cat: 'logic', color: '#A66DD4', name: { en:'and / or / not', fr:'et / ou / non', ar:'و / أو / ليس' }, desc: { en:'Combines multiple conditions', fr:'Combine plusieurs conditions', ar:'يجمع عدة شروط' }, js:'if (a > 5 && b < 10) { }', py:'if a > 5 and b < 10:\n    pass', led:null },
+  { cat: 'variables', color: '#FF9F43', name: { en:'set variable', fr:'mettre variable', ar:'اضبط المتغير' }, desc: { en:'Creates or changes a variable value', fr:'Crée ou change la valeur d\'une variable', ar:'ينشئ أو يغيّر قيمة متغير' }, js:'let score = 0', py:'score = 0', led:null },
+  { cat: 'variables', color: '#FF9F43', name: { en:'change variable', fr:'modifier variable', ar:'غيّر المتغير' }, desc: { en:'Adds a number to a variable', fr:'Ajoute un nombre à une variable', ar:'يضيف رقماً إلى متغير' }, js:'score += 1', py:'score += 1', led:null },
+  { cat: 'math', color: '#48DBFB', name: { en:'random', fr:'aléatoire', ar:'عشوائي' }, desc: { en:'Picks a random number in a range', fr:'Choisit un nombre aléatoire', ar:'يختار رقماً عشوائياً في نطاق' }, js:'Math.randomRange(0, 10)', py:'randint(0, 10)', led:null },
+  { cat: 'math', color: '#48DBFB', name: { en:'remainder', fr:'reste', ar:'الباقي' }, desc: { en:'Returns the remainder of division', fr:'Retourne le reste de la division', ar:'يرجع باقي القسمة' }, js:'5 % 2  // = 1', py:'5 % 2  # = 1', led:null },
+  { cat: 'math', color: '#48DBFB', name: { en:'min / max', fr:'min / max', ar:'أصغر / أكبر' }, desc: { en:'Returns the smaller or larger of two numbers', fr:'Retourne le plus petit ou le plus grand', ar:'يرجع الأصغر أو الأكبر من رقمين' }, js:'Math.min(a, b)\nMath.max(a, b)', py:'min(a, b)\nmax(a, b)', led:null },
+];
+
+// ===================== EXTENSIONS DATA =====================
+const extensions = [
+  { id:'neopixel', icon:'🌈', type:'hw', diff:'easy', name:{en:'Neopixel',fr:'Neopixel',ar:'نيوبكسل'}, desc:{en:'Control colorful RGB LED strips. Make rainbow light shows, mood lamps, and wearable lights!',fr:'Contrôle des bandes LED RGB. Fais des spectacles arc-en-ciel !',ar:'تحكم بشرائط LED ملونة. اصنع عروض ضوئية!'}, project:{en:'Rainbow Light Show',fr:'Spectacle Arc-en-ciel',ar:'عرض ألوان قوس قزح'}, hw:{en:'RGB LED strip (WS2812)',fr:'Bande LED RGB (WS2812)',ar:'شريط LED RGB (WS2812)'} },
+  { id:'servo', icon:'⚙️', type:'hw', diff:'easy', name:{en:'Servo',fr:'Servo',ar:'محرك سيرفو'}, desc:{en:'Control servo motors to make things move. Build robot arms, automatic doors, and more!',fr:'Contrôle des servomoteurs. Construis des bras de robot !',ar:'تحكم بمحركات سيرفو لتحريك الأشياء. ابنِ ذراع روبوت!'}, project:{en:'Robot Arm',fr:'Bras de Robot',ar:'ذراع روبوت'}, hw:{en:'Servo motor (SG90)',fr:'Servomoteur (SG90)',ar:'محرك سيرفو (SG90)'} },
+  { id:'radio', icon:'📡', type:'hw', diff:'med', name:{en:'Radio',fr:'Radio',ar:'راديو'}, desc:{en:'Send messages between micro:bits wirelessly. Build walkie-talkies and multiplayer games!',fr:'Envoie des messages entre micro:bits. Construis des talkies-walkies !',ar:'أرسل رسائل بين أجهزة micro:bit لاسلكياً. ابنِ ألعاب متعددة اللاعبين!'}, project:{en:'Walkie-Talkie',fr:'Talkie-Walkie',ar:'جهاز اتصال'}, hw:{en:'2 micro:bits',fr:'2 micro:bits',ar:'2 micro:bit'} },
+  { id:'bluetooth', icon:'🔵', type:'hw', diff:'hard', name:{en:'Bluetooth',fr:'Bluetooth',ar:'بلوتوث'}, desc:{en:'Connect your micro:bit to a phone or tablet. Control things remotely!',fr:'Connecte ton micro:bit à un téléphone. Contrôle à distance !',ar:'اربط micro:bit بهاتف أو جهاز لوحي. تحكم عن بعد!'}, project:{en:'Phone-Controlled Robot',fr:'Robot Télécommandé',ar:'روبوت يتحكم به الهاتف'}, hw:{en:'Phone + micro:bit',fr:'Téléphone + micro:bit',ar:'هاتف + micro:bit'} },
+  { id:'sonar', icon:'📏', type:'hw', diff:'med', name:{en:'Sonar / Ultrasonic',fr:'Sonar / Ultrason',ar:'سونار / فوق صوتي'}, desc:{en:'Measure distance using ultrasonic waves. Build obstacle-avoiding robots and parking sensors!',fr:'Mesure la distance avec des ultrasons. Construis des robots éviteurs d\'obstacles !',ar:'قس المسافة باستخدام الموجات فوق الصوتية. ابنِ روبوتات تتجنب العقبات!'}, project:{en:'Parking Sensor',fr:'Capteur de Recul',ar:'حساس ركن السيارة'}, hw:{en:'HC-SR04 sensor',fr:'Capteur HC-SR04',ar:'حساس HC-SR04'} },
+  { id:'dht', icon:'🌡️', type:'hw', diff:'med', name:{en:'DHT11 Temperature & Humidity',fr:'DHT11 Température & Humidité',ar:'DHT11 حرارة ورطوبة'}, desc:{en:'Read accurate temperature and humidity. Build a weather station or plant monitor!',fr:'Lis la température et l\'humidité. Construis une station météo !',ar:'اقرأ الحرارة والرطوبة بدقة. ابنِ محطة طقس أو مراقب نباتات!'}, project:{en:'Weather Station',fr:'Station Météo',ar:'محطة طقس'}, hw:{en:'DHT11 sensor',fr:'Capteur DHT11',ar:'حساس DHT11'} },
+  { id:'motor', icon:'🏎️', type:'hw', diff:'hard', name:{en:'Motor Driver',fr:'Pilote Moteur',ar:'مشغّل المحركات'}, desc:{en:'Drive DC motors to build cars, fans, and moving machines!',fr:'Pilote des moteurs DC pour construire des voitures et ventilateurs !',ar:'شغّل محركات DC لبناء سيارات ومراوح وآلات متحركة!'}, project:{en:'RC Car',fr:'Voiture Télécommandée',ar:'سيارة تحكم عن بعد'}, hw:{en:'L298N motor driver + DC motor',fr:'Pilote L298N + moteur DC',ar:'مشغّل L298N + محرك DC'} },
+  { id:'game', icon:'🎮', type:'sw', diff:'easy', name:{en:'Game / Sprites',fr:'Jeu / Sprites',ar:'لعبة / شخصيات'}, desc:{en:'Built-in game engine with sprites, scores, and game over screens. Build Snake, Pong, and more!',fr:'Moteur de jeu intégré. Construis Snake, Pong et plus !',ar:'محرك ألعاب مدمج. ابنِ لعبة الأفعى وبونغ والمزيد!'}, project:{en:'Reaction Game',fr:'Jeu de Réaction',ar:'لعبة ردة فعل'}, hw:{en:'Just micro:bit!',fr:'Juste le micro:bit !',ar:'فقط micro:bit!'} },
+  { id:'datalogger', icon:'📊', type:'sw', diff:'med', name:{en:'Datalogger',fr:'Enregistreur de Données',ar:'مسجّل البيانات'}, desc:{en:'Record sensor data over time for science experiments and analysis!',fr:'Enregistre des données de capteurs pour des expériences scientifiques !',ar:'سجّل بيانات المستشعرات عبر الزمن للتجارب العلمية!'}, project:{en:'Science Experiment Logger',fr:'Journal d\'Expérience',ar:'مسجّل تجارب علمية'}, hw:{en:'Just micro:bit!',fr:'Juste le micro:bit !',ar:'فقط micro:bit!'} },
+  { id:'infrared', icon:'📱', type:'hw', diff:'med', name:{en:'Infrared',fr:'Infrarouge',ar:'الأشعة تحت الحمراء'}, desc:{en:'Send and receive infrared signals. Build a remote control!',fr:'Envoie et reçois des signaux infrarouges. Construis une télécommande !',ar:'أرسل واستقبل إشارات الأشعة تحت الحمراء. ابنِ جهاز تحكم عن بعد!'}, project:{en:'TV Remote',fr:'Télécommande',ar:'جهاز تحكم التلفاز'}, hw:{en:'IR LED + receiver',fr:'LED IR + récepteur',ar:'LED IR + مستقبل'} },
+];
+
+// ===================== CHALLENGES DATA =====================
+const challenges = [
+  { type:'fix', diff:'easy',
+    title:{en:'Missing Pause',fr:'Pause Manquante',ar:'توقف مفقود'},
+    desc:{en:'This code should show a heart then a smiley, but they change too fast to see. What\'s missing?',fr:'Ce code devrait afficher un cœur puis un smiley, mais c\'est trop rapide. Que manque-t-il ?',ar:'هذا الكود يجب أن يعرض قلباً ثم وجهاً مبتسماً لكنهما يتغيران بسرعة. ما المفقود؟'},
+    code:'basic.showIcon(IconNames.Heart)\nbasic.showIcon(IconNames.Happy)',
+    options:{en:['Add basic.pause(1000) between them','Add a variable','Remove the second line','Add a loop'],fr:['Ajouter basic.pause(1000) entre eux','Ajouter une variable','Supprimer la 2e ligne','Ajouter une boucle'],ar:['أضف basic.pause(1000) بينهما','أضف متغيراً','احذف السطر الثاني','أضف حلقة']},
+    correct:0 },
+  { type:'predict', diff:'easy',
+    title:{en:'What Shows?',fr:'Qu\'affiche-t-il ?',ar:'ماذا يعرض؟'},
+    desc:{en:'What will this code display on the micro:bit?',fr:'Qu\'affichera ce code sur le micro:bit ?',ar:'ماذا سيعرض هذا الكود على micro:bit؟'},
+    code:'let x = 3\nlet y = 4\nbasic.showNumber(x + y)',
+    options:{en:['7','34','3','4'],fr:['7','34','3','4'],ar:['7','34','3','4']},
+    correct:0 },
+  { type:'fix', diff:'med',
+    title:{en:'Score Not Updating',fr:'Score ne Change Pas',ar:'النتيجة لا تتحدث'},
+    desc:{en:'The score should increase when button A is pressed, but it stays at 0. What\'s wrong?',fr:'Le score devrait augmenter quand on presse A, mais reste à 0. Quel est le problème ?',ar:'يجب أن تزداد النتيجة عند ضغط الزر A لكنها تبقى 0. ما المشكلة؟'},
+    code:'input.onButtonPressed(Button.A, function() {\n  let score = 0\n  score += 1\n  basic.showNumber(score)\n})',
+    options:{en:['"let score = 0" should be outside the button event','Need to use button B','Missing a pause','Need a loop'],fr:['"let score = 0" devrait être hors de l\'événement','Utiliser bouton B','Manque une pause','Besoin d\'une boucle'],ar:['"let score = 0" يجب أن تكون خارج حدث الزر','يجب استخدام الزر B','ينقص توقف','تحتاج حلقة']},
+    correct:0 },
+  { type:'predict', diff:'med',
+    title:{en:'Loop Counter',fr:'Compteur de Boucle',ar:'عدّاد الحلقة'},
+    desc:{en:'What\'s the last number this loop will display?',fr:'Quel est le dernier nombre affiché par cette boucle ?',ar:'ما آخر رقم ستعرضه هذه الحلقة؟'},
+    code:'for (let i = 0; i < 5; i++) {\n  basic.showNumber(i)\n}',
+    options:{en:['4','5','0','3'],fr:['4','5','0','3'],ar:['4','5','0','3']},
+    correct:0 },
+  { type:'build', diff:'easy',
+    title:{en:'Dice Roller',fr:'Lanceur de Dé',ar:'رامي النرد'},
+    desc:{en:'Build a dice in MakeCode: when you shake the micro:bit, it shows a random number from 1 to 6!',fr:'Construis un dé : quand tu secoues le micro:bit, il affiche un nombre de 1 à 6 !',ar:'ابنِ نرداً: عند هز micro:bit يعرض رقماً عشوائياً من 1 إلى 6!'},
+    code:null, options:null, correct:null },
+  { type:'build', diff:'med',
+    title:{en:'Step Counter',fr:'Compteur de Pas',ar:'عدّاد الخطوات'},
+    desc:{en:'Build a step counter: use a variable to count shakes, display the count, and reset with button A!',fr:'Construis un podomètre : compte les secousses, affiche le total, et réinitialise avec bouton A !',ar:'ابنِ عدّاد خطوات: استخدم متغيراً لعدّ مرات الهز واعرض العدد وأعد التعيين بالزر A!'},
+    code:null, options:null, correct:null },
+  { type:'build', diff:'hard',
+    title:{en:'Rock Paper Scissors',fr:'Pierre Feuille Ciseaux',ar:'حجر ورقة مقص'},
+    desc:{en:'Build Rock Paper Scissors: shake to pick randomly (1=rock, 2=paper, 3=scissors). Show an icon for each!',fr:'Construis Pierre Feuille Ciseaux : secoue pour choisir (1=pierre, 2=feuille, 3=ciseaux) !',ar:'ابنِ حجر ورقة مقص: اهزّ للاختيار عشوائياً واعرض أيقونة لكل واحد!'},
+    code:null, options:null, correct:null },
+];
+
+// ===================== BADGES DATA =====================
+const badgeDefs = [
+  { id:'first-steps', icon:'👣', name:{en:'First Steps',fr:'Premiers Pas',ar:'الخطوات الأولى'}, desc:{en:'Complete Lesson 1',fr:'Termine la Leçon 1',ar:'أكمل الدرس 1'}, condition: () => state.completedLessons.includes(1) },
+  { id:'hello-world', icon:'👋', name:{en:'Hello World',fr:'Bonjour Monde',ar:'مرحباً بالعالم'}, desc:{en:'Complete Lesson 2',fr:'Termine la Leçon 2',ar:'أكمل الدرس 2'}, condition: () => state.completedLessons.includes(2) },
+  { id:'input-master', icon:'👆', name:{en:'Input Master',fr:'Maître des Entrées',ar:'سيد المدخلات'}, desc:{en:'Complete Lesson 3',fr:'Termine la Leçon 3',ar:'أكمل الدرس 3'}, condition: () => state.completedLessons.includes(3) },
+  { id:'loop-legend', icon:'🔁', name:{en:'Loop Legend',fr:'Légende des Boucles',ar:'أسطورة الحلقات'}, desc:{en:'Complete Lesson 4',fr:'Termine la Leçon 4',ar:'أكمل الدرس 4'}, condition: () => state.completedLessons.includes(4) },
+  { id:'variable-wizard', icon:'🧙', name:{en:'Variable Wizard',fr:'Sorcier des Variables',ar:'ساحر المتغيرات'}, desc:{en:'Complete Lesson 5',fr:'Termine la Leçon 5',ar:'أكمل الدرس 5'}, condition: () => state.completedLessons.includes(5) },
+  { id:'logic-brain', icon:'🧠', name:{en:'Logic Brain',fr:'Cerveau Logique',ar:'عقل منطقي'}, desc:{en:'Complete Lesson 6',fr:'Termine la Leçon 6',ar:'أكمل الدرس 6'}, condition: () => state.completedLessons.includes(6) },
+  { id:'explorer', icon:'🔌', name:{en:'Explorer',fr:'Explorateur',ar:'مستكشف'}, desc:{en:'Complete Lesson 7',fr:'Termine la Leçon 7',ar:'أكمل الدرس 7'}, condition: () => state.completedLessons.includes(7) },
+  { id:'graduate', icon:'🎓', name:{en:'Graduate',fr:'Diplômé',ar:'خريج'}, desc:{en:'Complete all lessons',fr:'Termine toutes les leçons',ar:'أكمل كل الدروس'}, condition: () => state.completedLessons.length >= 7 },
+  { id:'bug-detective', icon:'🔍', name:{en:'Bug Detective',fr:'Détective de Bugs',ar:'محقق الأخطاء'}, desc:{en:'Solve a Fix the Bug challenge',fr:'Résous un défi "Corrige le Bug"',ar:'حل تحدي "أصلح الخطأ"'}, condition: () => state.earnedBadges.includes('bug-detective') },
+  { id:'predictor', icon:'🔮', name:{en:'Predictor',fr:'Prédicteur',ar:'متنبئ'}, desc:{en:'Solve a Predict Output challenge',fr:'Résous un défi "Prédis le Résultat"',ar:'حل تحدي "توقّع النتيجة"'}, condition: () => state.earnedBadges.includes('predictor') },
+  { id:'polyglot', icon:'🌍', name:{en:'Polyglot',fr:'Polyglotte',ar:'متعدد اللغات'}, desc:{en:'Switch between all 3 languages',fr:'Bascule entre les 3 langues',ar:'بدّل بين اللغات الثلاث'}, condition: () => state.earnedBadges.includes('polyglot') },
+  { id:'code-champion', icon:'🏆', name:{en:'Code Champion',fr:'Champion du Code',ar:'بطل البرمجة'}, desc:{en:'Earn 8 badges',fr:'Gagne 8 badges',ar:'احصل على 8 شارات'}, condition: () => state.earnedBadges.length >= 8 },
+];
+
+// ===================== NAVIGATION =====================
+function navigate(page) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-link[data-page="${page}"]`)?.classList.add('active');
+  state.currentLesson = null;
+  if (page === 'lessons') renderLessons();
+  if (page === 'blocks') renderBlocks();
+  if (page === 'extensions') renderExtensions();
+  if (page === 'challenges') renderChallenges();
+  if (page === 'badges') renderBadges();
+  if (page === 'settings') renderThemeGrid();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===================== RENDER FUNCTIONS =====================
+function renderAll() {
+  updateProgress();
+  renderHomeBadges();
+  applyI18n();
+}
+
+function updateProgress() {
+  const pct = Math.round((state.completedLessons.length / lessons.length) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function renderHomeBadges() {
+  const el = document.getElementById('homeBadges');
+  el.innerHTML = badgeDefs.slice(0, 8).map(b => {
+    const earned = b.condition();
+    return `<div class="badge-item ${earned ? '' : 'locked'}" title="${b.name[state.lang] || b.name.en}">
+      ${b.icon}<span class="badge-name">${b.name[state.lang] || b.name.en}</span></div>`;
+  }).join('');
+}
+
+// LESSONS
+function renderLessons() {
+  const path = document.getElementById('lessonPath');
+  const detail = document.getElementById('lessonDetail');
+  detail.style.display = 'none';
+  path.style.display = 'flex';
+  path.innerHTML = lessons.map((l, i) => {
+    const completed = state.completedLessons.includes(l.id);
+    const locked = i > 0 && !state.completedLessons.includes(lessons[i-1].id) && !completed;
+    return `
+      ${i > 0 ? `<div class="lesson-connector ${state.completedLessons.includes(lessons[i-1].id) ? 'completed' : ''}"></div>` : ''}
+      <div class="lesson-node ${completed ? 'completed' : ''} ${locked ? 'locked' : ''}" onclick="${locked ? '' : `openLesson(${l.id})`}">
+        <div class="lesson-num">${completed ? '✓' : l.icon}</div>
+        <div>
+          <h3>${l.title[state.lang] || l.title.en}</h3>
+          <p style="color:var(--text2);font-size:0.85rem;margin:0">${l.desc[state.lang] || l.desc.en}</p>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openLesson(id) {
+  const l = lessons.find(x => x.id === id);
+  if (!l) return;
+  state.currentLesson = id;
+  document.getElementById('lessonPath').style.display = 'none';
+  const detail = document.getElementById('lessonDetail');
+  detail.style.display = 'block';
+  const lang = state.lang;
+  const quizId = 'quiz-' + id;
+  detail.innerHTML = `
+    <button class="try-btn" style="margin-bottom:20px;background:var(--bg2);color:var(--text)" onclick="renderLessons()">${t('lesson.back')}</button>
+    <h2>${l.icon} ${l.title[lang] || l.title.en}</h2>
+    <div class="lesson-content">${l.content[lang] || l.content.en}</div>
+    ${l.led ? `<h3 style="margin-top:20px">${t('lesson.learn')} — LED</h3>
+    <div class="led-grid">${l.led.map(v => `<div class="led-dot ${v ? 'on' : ''}"></div>`).join('')}</div>` : ''}
+    <h3 style="margin-top:24px">Code</h3>
+    <div class="code-tabs">
+      <button class="code-tab active" onclick="showCodeTab(this,'blocks-${id}')">🧩 Blocks</button>
+      <button class="code-tab" onclick="showCodeTab(this,'js-${id}')">${t('blocks.tab.js')}</button>
+      <button class="code-tab" onclick="showCodeTab(this,'py-${id}')">${t('blocks.tab.py')}</button>
+    </div>
+    <div class="code-block" id="blocks-${id}"><span class="cm">// Visual blocks would be here in the MakeCode editor</span></div>
+    <div class="code-block" id="js-${id}" style="display:none"><button class="copy-btn" onclick="copyCode(this)">Copy</button>${l.codeBlocks.js}</div>
+    <div class="code-block" id="py-${id}" style="display:none"><button class="copy-btn" onclick="copyCode(this)">Copy</button>${l.codeBlocks.py}</div>
+    <div class="quiz-box">
+      <h3>📝 ${t('lesson.quiz')}</h3>
+      <p style="margin-bottom:14px;font-weight:700">${l.quiz.q[lang] || l.quiz.q.en}</p>
+      ${(l.quiz.options[lang] || l.quiz.options.en).map((opt, i) =>
+        `<button class="quiz-option" onclick="answerQuiz(${id},${i},${l.quiz.correct},this)">${opt}</button>`
+      ).join('')}
+      <div class="quiz-feedback" id="feedback-${id}"></div>
+    </div>
+    <div style="margin-top:24px">
+      <h3>🎯 ${t('lesson.mission')}</h3>
+      <p style="margin:12px 0;line-height:1.7">${l.mission[lang] || l.mission.en}</p>
+      <a href="${l.link}" target="_blank" class="try-btn">${t('lesson.tryit')}</a>
+      ${!state.completedLessons.includes(id) ? `<button class="try-btn" style="margin-inline-start:10px;background:var(--green)" onclick="completeLesson(${id})">${t('lesson.didit')}</button>` : ''}
+    </div>`;
+}
+
+function showCodeTab(btn, id) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  let sibling = parent.nextElementSibling;
+  while (sibling && sibling.classList.contains('code-block')) {
+    sibling.style.display = 'none';
+    sibling = sibling.nextElementSibling;
+  }
+  document.getElementById(id).style.display = 'block';
+}
+
+function copyCode(btn) {
+  const text = btn.parentElement.textContent.replace('Copy', '').trim();
+  navigator.clipboard?.writeText(text.replace(/<[^>]+>/g, ''));
+  btn.textContent = '✓ Copied!';
+  setTimeout(() => btn.textContent = 'Copy', 1500);
+}
+
+function answerQuiz(lessonId, chosen, correct, btn) {
+  const fb = document.getElementById('feedback-' + lessonId);
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    fb.textContent = t('quiz.correct');
+    fb.style.background = '#e8faf0'; fb.style.color = '#1a6b3a';
+    fb.classList.add('show');
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = t('quiz.wrong');
+    fb.style.background = '#fde8e8'; fb.style.color = '#8b1a1a';
+    fb.classList.add('show');
+    setTimeout(() => { btn.classList.remove('wrong'); }, 1000);
+  }
+}
+
+function completeLesson(id) {
+  if (!state.completedLessons.includes(id)) {
+    state.completedLessons.push(id);
+    checkBadges();
+    updateProgress();
+    renderHomeBadges();
+    launchConfetti();
+    setTimeout(() => {
+      const nextId = id + 1;
+      if (lessons.find(l => l.id === nextId)) openLesson(nextId);
+      else renderLessons();
+    }, 1500);
+  }
+}
+
+// BLOCKS ENCYCLOPEDIA
+function renderBlocks() {
+  const cats = ['all', ...new Set(blocks.map(b => b.cat))];
+  document.getElementById('blockFilters').innerHTML = cats.map(c =>
+    `<button class="filter-btn ${c === 'all' ? 'active' : ''}" data-cat="${c}" onclick="filterBlocks('${c}',this)">${c === 'all' ? t('all') : c.charAt(0).toUpperCase() + c.slice(1)}</button>`
+  ).join('');
+  renderBlockList('all');
+}
+
+function filterBlocks(cat, btn) {
+  if (btn) {
+    document.querySelectorAll('#blockFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const search = document.getElementById('blockSearch').value.toLowerCase();
+  if (!cat) cat = document.querySelector('#blockFilters .filter-btn.active')?.dataset.cat || 'all';
+  renderBlockList(cat, search);
+}
+
+function renderBlockList(cat, search = '') {
+  let filtered = blocks;
+  if (cat !== 'all') filtered = filtered.filter(b => b.cat === cat);
+  if (search) filtered = filtered.filter(b => {
+    const name = (b.name[state.lang] || b.name.en).toLowerCase();
+    const desc = (b.desc[state.lang] || b.desc.en).toLowerCase();
+    return name.includes(search) || desc.includes(search) || b.cat.includes(search);
+  });
+  document.getElementById('blockList').innerHTML = filtered.map((b, i) => `
+    <div class="block-card" id="bcard-${i}" onclick="this.classList.toggle('open')">
+      <div class="block-card-header">
+        <div class="block-color" style="background:${b.color}"></div>
+        <div style="flex:1">
+          <h4>${b.name[state.lang] || b.name.en}</h4>
+          <div class="block-oneliner">${b.desc[state.lang] || b.desc.en}</div>
+        </div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="block-card-body">
+        ${b.led ? `<div class="led-grid">${b.led.map(v => `<div class="led-dot ${v ? 'on' : ''}"></div>`).join('')}</div>` : ''}
+        <div class="code-tabs">
+          <button class="code-tab active" onclick="event.stopPropagation();showCodeTab(this,'bjs-${i}')">${t('blocks.tab.js')}</button>
+          <button class="code-tab" onclick="event.stopPropagation();showCodeTab(this,'bpy-${i}')">${t('blocks.tab.py')}</button>
+        </div>
+        <div class="code-block" id="bjs-${i}"><button class="copy-btn" onclick="event.stopPropagation();copyCode(this)">Copy</button>${escapeHtml(b.js)}</div>
+        <div class="code-block" id="bpy-${i}" style="display:none"><button class="copy-btn" onclick="event.stopPropagation();copyCode(this)">Copy</button>${escapeHtml(b.py)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// EXTENSIONS
+function renderExtensions() {
+  const types = ['all','hw','sw'];
+  const typeNames = { all: t('all'), hw: t('ext.hardware'), sw: t('ext.software') };
+  document.getElementById('extFilters').innerHTML = types.map(ty =>
+    `<button class="filter-btn ${ty === 'all' ? 'active' : ''}" data-cat="${ty}" onclick="filterExt('${ty}',this)">${typeNames[ty]}</button>`
+  ).join('');
+  renderExtList('all');
+}
+
+function filterExt(type, btn) {
+  document.querySelectorAll('#extFilters .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExtList(type);
+}
+
+function renderExtList(type) {
+  let filtered = type === 'all' ? extensions : extensions.filter(e => e.type === type);
+  document.getElementById('extGrid').innerHTML = filtered.map(e => `
+    <div class="ext-card">
+      <div class="ext-icon">${e.icon}</div>
+      <h3>${e.name[state.lang] || e.name.en}</h3>
+      <p>${e.desc[state.lang] || e.desc.en}</p>
+      <div class="ext-tags">
+        <span class="ext-tag ${e.type}">${e.type === 'hw' ? '🔧 ' + t('ext.hardware') : '💻 ' + t('ext.software')}</span>
+        <span class="ext-tag ${e.diff}">${e.diff === 'easy' ? '⭐' : e.diff === 'med' ? '⭐⭐' : '⭐⭐⭐'}</span>
+      </div>
+      <p style="margin-top:10px;font-size:0.85rem"><strong>${e.type === 'hw' ? '🔧' : '💡'}</strong> ${e.hw?.[state.lang] || e.hw?.en || ''}</p>
+      <p style="font-size:0.85rem"><strong>💡</strong> ${e.project[state.lang] || e.project.en}</p>
+      <a href="https://makecode.microbit.org/" target="_blank" class="try-btn">${t('ext.tryit')}</a>
+    </div>`).join('');
+}
+
+// CHALLENGES
+function renderChallenges() {
+  document.getElementById('challengeList').innerHTML = challenges.map((c, i) => {
+    const typeLabel = c.type === 'fix' ? t('challenge.fix') : c.type === 'predict' ? t('challenge.predict') : t('challenge.build');
+    const typeClass = c.type;
+    return `
+    <div class="challenge-card">
+      <span class="challenge-type ${typeClass}">${typeLabel} — ${c.diff}</span>
+      <h3>${c.title[state.lang] || c.title.en}</h3>
+      <p style="margin:10px 0;color:var(--text2)">${c.desc[state.lang] || c.desc.en}</p>
+      ${c.code ? `<div class="code-block" style="margin:12px 0">${escapeHtml(c.code)}</div>` : ''}
+      ${c.options ? (c.options[state.lang] || c.options.en).map((opt, j) =>
+        `<button class="quiz-option" onclick="answerChallenge(${i},${j},${c.correct},this)">${opt}</button>`
+      ).join('') : `<a href="https://makecode.microbit.org/" target="_blank" class="try-btn">${t('lesson.tryit')}</a>`}
+      <div class="quiz-feedback" id="cfeedback-${i}"></div>
+    </div>`;
+  }).join('');
+}
+
+function answerChallenge(idx, chosen, correct, btn) {
+  const fb = document.getElementById('cfeedback-' + idx);
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    fb.textContent = t('quiz.correct'); fb.style.background = '#e8faf0'; fb.style.color = '#1a6b3a';
+    fb.classList.add('show');
+    const c = challenges[idx];
+    if (c.type === 'fix' && !state.earnedBadges.includes('bug-detective')) {
+      state.earnedBadges.push('bug-detective'); checkBadges(); launchConfetti();
+    }
+    if (c.type === 'predict' && !state.earnedBadges.includes('predictor')) {
+      state.earnedBadges.push('predictor'); checkBadges(); launchConfetti();
+    }
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = t('quiz.wrong'); fb.style.background = '#fde8e8'; fb.style.color = '#8b1a1a';
+    fb.classList.add('show');
+    setTimeout(() => btn.classList.remove('wrong'), 1000);
+  }
+}
+
+// BADGES
+function renderBadges() {
+  document.getElementById('badgeGrid').innerHTML = badgeDefs.map(b => {
+    const earned = b.condition();
+    return `<div class="badge-big ${earned ? '' : 'locked'}">
+      <div class="badge-icon">${b.icon}</div>
+      <h4>${b.name[state.lang] || b.name.en}</h4>
+      <p>${b.desc[state.lang] || b.desc.en}</p>
+    </div>`;
+  }).join('');
+}
+
+function checkBadges() {
+  badgeDefs.forEach(b => {
+    if (b.condition() && !state.earnedBadges.includes(b.id)) {
+      state.earnedBadges.push(b.id);
+    }
+  });
+  renderHomeBadges();
+}
+
+// Track polyglot badge
+const usedLangs = new Set(['en']);
+const origSetLang = setLang;
+setLang = function(lang) {
+  usedLangs.add(lang);
+  if (usedLangs.size >= 3 && !state.earnedBadges.includes('polyglot')) {
+    state.earnedBadges.push('polyglot');
+    checkBadges();
+    launchConfetti();
+  }
+  origSetLang(lang);
+};
+
+// CONFETTI
+function launchConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#FF6B9D','#FF9F43','#FECA57','#48DBFB','#5F7ADB','#A66DD4','#26de81'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 1.5 + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.innerHTML = '', 4000);
+}
+
+function resetProgress() {
+  state.completedLessons = [];
+  state.earnedBadges = [];
+  state.quizAnswered = {};
+  updateProgress();
+  renderHomeBadges();
+  navigate('home');
+}
+
+// INIT
+renderAll();
+</script>
+</body>
+</html>
